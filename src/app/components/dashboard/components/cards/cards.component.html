@@ -1,0 +1,18 @@
+ <div class="card">
+    <span [class]="backGroundClass"></span>
+    <div class="card-body p-3 position-relative">
+        <div class="row">
+            <div class="col-8 text-start">
+                <div class="icon icon-shape bg-white shadow text-center border-radius-2xl">
+                    <i [class]="iconClass" aria-hidden="true"></i>
+                </div>
+                <h5 class="text-white font-weight-bolder mb-0 mt-3"> {{analytics.total}}</h5>
+                <span class="text-white text-sm">{{title}} </span>
+            </div>
+
+            <div class="col-4">
+               <!-- <app-actions></app-actions> -->
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+<app-body>
+  <form [formGroup]="userForm">
+
+    <!-- ===== Personal Information ===== -->
+    <div class="f-section">
+      <p class="f-section-title">Personal information</p>
+      <hr class="f-divider" />
+      <div class="f-row">
+
+        <div class="f-group">
+          <label class="f-label">Name <span class="f-required">*</span></label>
+          <input class="f-input" type="text" formControlName="name" placeholder="Enter full name"
+            [class.f-input-error]="(submitted || f['name'].touched) && f['name'].invalid" />
+          <small class="f-error" *ngIf="(submitted || f['name'].touched) && f['name'].hasError('required')">Name is required</small>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Email <span class="f-required">*</span></label>
+          <input class="f-input" type="email" formControlName="email" placeholder="Enter email address"
+            [class.f-input-error]="(submitted || f['email'].touched) && f['email'].invalid" />
+          <small class="f-error" *ngIf="(submitted || f['email'].touched) && f['email'].hasError('required')">Email is required</small>
+          <small class="f-error" *ngIf="(submitted || f['email'].touched) && f['email'].hasError('email')">Enter a valid email</small>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Password <span class="f-required">*</span></label>
+          <input class="f-input" type="password" formControlName="password" placeholder="Enter password"
+            [class.f-input-error]="(submitted || f['password'].touched) && f['password'].invalid" />
+          <small class="f-error" *ngIf="(submitted || f['password'].touched) && f['password'].hasError('required')">Password is required</small>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== Settings ===== -->
+    <div class="f-section">
+      <p class="f-section-title">Settings</p>
+      <hr class="f-divider" />
+      <div class="f-row">
+
+        <div class="f-group">
+          <label class="f-label">Role <span class="f-required">*</span></label>
+          <select class="f-select" formControlName="roleId"
+            [class.f-input-error]="(submitted || f['roleId'].touched) && f['roleId'].invalid">
+            <option value="">Select role</option>
+            @for(roles of roleList; track roles.id) {
+              <option [value]="roles.id">{{ roles.name }}</option>
+            }
+          </select>
+          <small class="f-error" *ngIf="(submitted || f['roleId'].touched) && f['roleId'].hasError('required')">Role is required</small>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Status <span class="f-required">*</span></label>
+          <div class="f-toggle-wrap" [class.f-input-error]="(submitted || f['isActive'].touched) && f['isActive'].invalid">
+            <span class="f-toggle-label">
+              <span class="status-dot" [class.active]="f['isActive'].value === 'true' || f['isActive'].value === true"></span>
+              {{ f['isActive'].value === 'true' || f['isActive'].value === true ? 'Active' : 'Inactive' }}
+            </span>
+            <div class="toggle-track" [class.on]="f['isActive'].value === 'true' || f['isActive'].value === true"
+              (click)="onToggleStatus($event)">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+          <small class="f-error" *ngIf="(submitted || f['isActive'].touched) && f['isActive'].hasError('required')">Status is required</small>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== Actions ===== -->
+    <div class="f-actions">
+      <app-button btnClass="btn btn-light px-4"btnLabel="Cancel" [btnDisabled]="false"
+        (btnClick)="handleAction('cancel', $event)"></app-button>
+      <app-button  btnClass="btn btn-success px-4" [btnLabel]="btnLabel"
+        (btnClick)="handleAction(btnAction, $event)"></app-button>
+    </div>
+
+  </form>
+</app-body>

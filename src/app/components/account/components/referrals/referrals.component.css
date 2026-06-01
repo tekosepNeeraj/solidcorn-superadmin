@@ -1,0 +1,20 @@
+.card {
+  border-radius: 10px;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.table tr td:first-child {
+  width: 150px;
+}
+
+.table tr td:last-child {
+  width: 120px;
+  font-weight: 600;
+}
+
+input[readonly] {
+  background-color: #f8f9fa;
+}

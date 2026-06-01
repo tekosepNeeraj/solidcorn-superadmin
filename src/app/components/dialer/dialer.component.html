@@ -1,0 +1,346 @@
+<section class="dialer-page">
+  <div class="dialer-header">
+    <div>
+      <span class="eyebrow">Dialer Dashboard</span>
+      <h5>{{ isOwner ? 'Lead Sheet to Agent Calling' : 'My Dialer Calling Queue' }}</h5>
+      <p>
+        {{ isOwner
+          ? 'Upload lead sheets, assign them to agents, confirm interest, and move interested customers into real CRM leads.'
+          : 'Confirm assigned customers, mark the real interest, and keep the owner pipeline updated.' }}
+      </p>
+    </div>
+    <div class="header-actions">
+      <div class="view-tabs" role="tablist" aria-label="Dialer views">
+        <button type="button" [class.active]="activeView === 'pipeline'" (click)="activeView = 'pipeline'">
+          {{ isOwner ? 'Owner Pipeline' : 'My Calls' }}
+        </button>
+        <button type="button" [class.active]="activeView === 'reports'" (click)="activeView = 'reports'">
+          {{ isOwner ? 'Agent & Sales Reports' : 'My Report' }}
+        </button>
+      </div>
+      <button *ngIf="isOwner && rows.length" class="btn-soft danger" type="button" (click)="clearImportedRows()">
+        Clear Dialer Data
+      </button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <article>
+      <small>Total Dialer Rows</small>
+      <strong>{{ stats.total }}</strong>
+    </article>
+    <article>
+      <small>Assigned</small>
+      <strong>{{ stats.assigned }}</strong>
+    </article>
+    <article>
+      <small>Interested</small>
+      <strong>{{ stats.interested }}</strong>
+    </article>
+    <article>
+      <small>Converted Leads</small>
+      <strong>{{ stats.converted }}</strong>
+    </article>
+  </div>
+
+  <ng-container *ngIf="activeView === 'reports'; else pipelineView">
+    <section class="report-grid" [class.agent-report-mode]="!isOwner">
+      <article class="dialer-card report-card" *ngIf="isOwner">
+        <div class="section-heading">
+          <div>
+            <h6>Agent Wise Performance</h6>
+            <span>Compare assigned rows, interested customers, and converted leads for every agent.</span>
+          </div>
+        </div>
+
+        <div class="agent-report-list" *ngIf="agentWiseReport.length; else noReportData">
+          <article class="agent-report-row" *ngFor="let agent of agentWiseReport">
+            <div class="agent-report-head">
+              <div>
+                <strong>{{ agent.name }}</strong>
+                <span>{{ agent.total }} total rows</span>
+              </div>
+              <div class="agent-rates">
+                <span>{{ agent.interestRate }}% interested</span>
+                <span>{{ agent.conversionRate }}% converted</span>
+              </div>
+            </div>
+
+            <div class="stacked-bar" [attr.aria-label]="'Performance for ' + agent.name">
+              <span class="bar-segment assigned" [style.width.%]="reportWidth(agent.assigned, agent.total)"></span>
+              <span class="bar-segment confirmed" [style.width.%]="reportWidth(agent.confirmed, agent.total)"></span>
+              <span class="bar-segment interested" [style.width.%]="reportWidth(agent.interested, agent.total)"></span>
+              <span class="bar-segment not-interested" [style.width.%]="reportWidth(agent.notInterested, agent.total)"></span>
+              <span class="bar-segment declined" [style.width.%]="reportWidth(agent.declined, agent.total)"></span>
+              <span class="bar-segment rejected" [style.width.%]="reportWidth(agent.rejected, agent.total)"></span>
+              <span class="bar-segment converted" [style.width.%]="reportWidth(agent.converted, agent.total)"></span>
+            </div>
+
+            <div class="metric-row">
+              <span>Assigned <strong>{{ agent.assigned }}</strong></span>
+              <span>Confirmed <strong>{{ agent.confirmed }}</strong></span>
+              <span>Interested <strong>{{ agent.interested }}</strong></span>
+              <span>Not Interested <strong>{{ agent.notInterested }}</strong></span>
+              <span>Declined <strong>{{ agent.declined }}</strong></span>
+              <span>Rejected <strong>{{ agent.rejected }}</strong></span>
+              <span>Converted <strong>{{ agent.converted }}</strong></span>
+            </div>
+          </article>
+        </div>
+      </article>
+
+      <article class="dialer-card report-card">
+        <div class="section-heading">
+          <div>
+            <h6>{{ isOwner ? 'Sales Conversion Funnel' : 'My Calling Funnel' }}</h6>
+            <span>{{ isOwner ? 'Owner view of the complete dialer to lead conversion journey.' : 'Your assigned calling progress from confirmation to conversion.' }}</span>
+          </div>
+        </div>
+
+        <div class="funnel-list">
+          <div class="funnel-row" *ngFor="let step of funnelReport">
+            <div class="funnel-label">
+              <span>{{ step.label }}</span>
+              <strong>{{ step.value }}</strong>
+            </div>
+            <div class="funnel-track">
+              <span [ngClass]="step.className" [style.width.%]="step.percent || 1"></span>
+            </div>
+            <small>{{ step.percent }}%</small>
+          </div>
+        </div>
+
+        <div class="report-highlight" *ngIf="isOwner && topAgentReport">
+          <span>Best performer</span>
+          <strong>{{ topAgentReport.name }}</strong>
+          <small>{{ topAgentReport.converted }} converted, {{ topAgentReport.interested }} interested</small>
+        </div>
+      </article>
+
+      <article class="dialer-card report-card" *ngIf="!isOwner">
+        <div class="section-heading">
+          <div>
+            <h6>My Sales Outcome</h6>
+            <span>Simple split of pending, interested, not interested, and converted rows.</span>
+          </div>
+        </div>
+
+        <div class="outcome-grid">
+          <div class="outcome-card" *ngFor="let item of outcomeReport" [ngClass]="item.className">
+            <small>{{ item.label }}</small>
+            <strong>{{ item.value }}</strong>
+            <span>{{ item.percent }}%</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </ng-container>
+
+  <ng-template #noReportData>
+    <div class="empty-report">No dialer rows available for reporting yet.</div>
+  </ng-template>
+
+  <ng-template #pipelineView>
+  <div class="workflow-grid">
+    <section class="dialer-card" *ngIf="isOwner">
+      <div class="section-heading">
+        <div>
+          <h6>1. Upload Lead Sheet</h6>
+          <span>Excel or CSV columns can include Name, Phone, Email, City, Notes, Budget, Requirement.</span>
+        </div>
+      </div>
+
+      <label
+        class="upload-zone"
+        [class.dragging]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
+        <input type="file" accept=".xlsx,.xls,.csv" hidden (change)="onFileSelect($event)" />
+        <i class="fa fa-cloud-upload"></i>
+        <strong>{{ selectedFileName || 'Drop lead sheet here' }}</strong>
+        <span>{{ importing ? 'Importing...' : 'or click to choose Excel / CSV' }}</span>
+      </label>
+    </section>
+
+    <section class="dialer-card" *ngIf="isOwner">
+      <div class="section-heading">
+        <div>
+          <h6>2. Assign Uploaded Rows</h6>
+          <span>{{ selectedPendingRows.length }} unassigned rows ready for agent allocation.</span>
+        </div>
+      </div>
+
+      <div class="assign-row">
+        <select class="form-select" [(ngModel)]="selectedAgentId">
+          <option value="">Select agent</option>
+          <option *ngFor="let agent of agentList" [value]="agent.id">
+            {{ agent.name || agent.email || ('Agent #' + agent.id) }}
+          </option>
+        </select>
+        <button class="btn-primary-action" type="button" [disabled]="!canAssign" (click)="assignPendingRows()">
+          Assign to Agent
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <section class="dialer-card">
+    <div class="section-heading table-heading">
+      <div>
+        <h6>{{ isOwner ? 'Dialer Lead Pipeline' : 'My Calling Queue' }}</h6>
+        <span>{{ isOwner ? 'Agents confirm interest before owner converts them into real CRM leads.' : 'Work only on your assigned records and mark the customer response.' }}</span>
+      </div>
+      <div class="filters">
+        <input class="form-control" type="search" placeholder="Search name, phone, city..." [(ngModel)]="searchTerm" (ngModelChange)="resetPaging()" />
+        <select class="form-select" [(ngModel)]="statusFilter" (ngModelChange)="resetPaging()">
+          <option value="all">All status</option>
+          <option value="uploaded">Uploaded</option>
+          <option value="assigned">Assigned</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="interested">Interested</option>
+          <option value="not_interested">Not interested</option>
+          <option value="declined">Declined</option>
+          <option value="rejected">Rejected</option>
+          <option value="converted">Converted</option>
+        </select>
+        <select class="form-select page-size-select" [(ngModel)]="pageSize" (ngModelChange)="resetPaging()">
+          <option *ngFor="let size of pageSizeOptions" [ngValue]="size">
+            {{ size ? (size + ' / page') : 'All loaded' }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-summary" *ngIf="filteredRows.length">
+      <span>Showing {{ visibleStart }}-{{ visibleEnd }} of {{ filteredRows.length }} rows</span>
+      <span *ngIf="rows.length !== filteredRows.length">{{ rows.length }} total imported</span>
+    </div>
+
+    <div class="table-responsive dialer-table-wrap">
+      <table class="table align-items-center mb-0">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Contact</th>
+            <th *ngIf="isOwner">Agent</th>
+            <th>Status</th>
+            <th>Notes</th>
+            <th class="text-end action-heading">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let row of paginatedRows; trackBy: trackRow">
+            <tr [class.expanded-parent]="expandedRowId === row.id">
+              <td [title]="row.customerName || '-'">
+                <strong>{{ row.customerName || '-' }}</strong>
+                <small>{{ row.batchName }}</small>
+              </td>
+              <td [title]="(row.phone || '-') + ' ' + (row.email || '-')">
+                <span>{{ row.phone || '-' }}</span>
+                <small>{{ row.email || '-' }}</small>
+              </td>
+              <td *ngIf="isOwner" [title]="row.assignedAgentName || 'Unassigned'">{{ row.assignedAgentName || 'Unassigned' }}</td>
+              <td>
+                <span class="status-pill" [ngClass]="row.status">{{ row.status.replace('_', ' ') }}</span>
+              </td>
+              <td class="notes-cell" [title]="row.notes || '-'">{{ row.notes || '-' }}</td>
+              <td class="action-cell">
+                <div class="row-actions">
+                  <button class="btn-soft detail-toggle" type="button" (click)="toggleRowDetails(row)">
+                    {{ expandedRowId === row.id ? 'Hide' : 'Details' }}
+                  </button>
+
+                  <ng-container *ngIf="canWorkAsAgent(row)">
+                    <select
+                      class="form-select action-select"
+                      [disabled]="row.status === 'converted'"
+                      [ngModel]="row.interest === 'pending' ? '' : row.interest"
+                      (ngModelChange)="handleRowAction(row, $event)"
+                    >
+                      <option value="">Select action</option>
+                      <option *ngIf="row.status === 'assigned'" value="confirmed">Confirm call</option>
+                      <option value="interested">Interested</option>
+                      <option value="not_interested">Not interested</option>
+                      <option value="declined">Declined</option>
+                      <option value="rejected">Rejected</option>
+                    </select>
+                  </ng-container>
+
+                  <button
+                    *ngIf="isOwner"
+                    class="btn-primary-action proceed-action"
+                    type="button"
+                    [disabled]="row.interest !== 'interested' || row.status === 'converted' || convertingId === row.id"
+                    (click)="convertToLead(row)"
+                  >
+                    {{ row.status === 'converted' ? 'Converted' : convertingId === row.id ? 'Creating...' : 'Proceed Lead' }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="detail-row" *ngIf="expandedRowId === row.id">
+              <td [attr.colspan]="isOwner ? 7 : 6">
+                <div class="row-detail-panel">
+                  <div class="detail-summary-grid">
+                    <div>
+                      <small>Customer</small>
+                      <strong>{{ row.customerName || '-' }}</strong>
+                    </div>
+                    <div>
+                      <small>Phone</small>
+                      <strong>{{ row.phone || '-' }}</strong>
+                    </div>
+                    <div>
+                      <small>Email</small>
+                      <strong>{{ row.email || '-' }}</strong>
+                    </div>
+                    <div>
+                      <small>City</small>
+                      <strong>{{ row.city || '-' }}</strong>
+                    </div>
+                    <div *ngIf="isOwner">
+                      <small>Agent</small>
+                      <strong>{{ row.assignedAgentName || 'Unassigned' }}</strong>
+                    </div>
+                    <div>
+                      <small>Batch</small>
+                      <strong>{{ row.batchName }}</strong>
+                    </div>
+                  </div>
+
+                  <div class="detail-notes">
+                    <small>Notes / Requirement</small>
+                    <p>{{ row.notes || '-' }}</p>
+                  </div>
+
+                  <div class="raw-field-grid" *ngIf="rawFieldEntries(row).length">
+                    <div class="raw-field" *ngFor="let item of rawFieldEntries(row)">
+                      <small>{{ item.key }}</small>
+                      <span>{{ item.value }}</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+          <tr *ngIf="!filteredRows.length">
+            <td [attr.colspan]="isOwner ? 7 : 6" class="empty-table">
+              {{ isOwner ? 'Upload a lead sheet to start the dialer workflow.' : 'No dialer leads assigned to you yet.' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination-footer" *ngIf="pageSize && filteredRows.length > pageSize">
+      <button class="btn-soft" type="button" [disabled]="currentPage === 1" (click)="setPage(1)">First</button>
+      <button class="btn-soft" type="button" [disabled]="currentPage === 1" (click)="setPage(currentPage - 1)">Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button class="btn-soft" type="button" [disabled]="currentPage === totalPages" (click)="setPage(currentPage + 1)">Next</button>
+      <button class="btn-soft" type="button" [disabled]="currentPage === totalPages" (click)="setPage(totalPages)">Last</button>
+    </div>
+  </section>
+  </ng-template>
+</section>

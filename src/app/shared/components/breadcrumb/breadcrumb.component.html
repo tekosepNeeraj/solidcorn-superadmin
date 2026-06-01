@@ -1,0 +1,56 @@
+<!--   
+<div class="header-section dashboard-align d-flex align-items-center w-100" *ngIf="brdVisibility===2">
+  <div class="header-text">
+    <h1>Welcome back, Sonu</h1>
+    <p>Track, manage and forecast your customers and orders.</p>
+  </div>
+  <div class="ms-auto d-flex gap-4">
+    <div class="header-search classy-search">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Search anything..." />
+    </div>
+    <app-button btnClass="btn btn-primary" [btnLabel]="btnLableSubject" (btnClick)="handleAction(componentIdentifySubject,$event)"></app-button> 
+  </div>
+</div>
+
+<div class="page-header-custom dashboard-align"
+  *ngIf="breadCrumbList?.length && brdVisibility===1">
+  <div class="breadcrumb-custom">
+    <img src="assets/img/layout-list.svg" alt="icon" />
+    <ng-container *ngFor="let item of breadCrumbList; let last = last">
+      <a *ngIf="!last && item.link" [routerLink]="item.link">
+        {{ item.label }}
+      </a>
+      <span *ngIf="last" class="breadcrumb-current">
+        {{ item.label }}
+      </span>
+      <span *ngIf="!last" class="breadcrumb-separator">›</span>
+    </ng-container>
+  </div>
+</div> -->
+
+ <div class="container-fluid  px-1 header" id="stickyHeader" >
+    <div class="header-section dashboard-align d-flex align-items-center w-100">
+      <div class="header-text">
+        <h1>Welcome back, Sonu</h1>
+        <p>Track, manage and forecast your customers and orders.</p>
+      </div>
+      
+      <div class="ms-auto d-flex gap-4">
+        <div class="header-search classy-search">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search anything..."
+          />
+        </div>
+        <a routerLink="leads/add" class="btn btn-primary">
+          <i class="fa fa-plus"></i> Add Leads
+        </a>
+      </div>
+    </div>
+  </div> 

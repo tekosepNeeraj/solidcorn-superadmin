@@ -1,0 +1,57 @@
+<main class="main-content mt-0">
+  <section class="account-bg">
+    <div class="page-header min-vh-75">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
+            <div class="card card-plain mt-8">
+              <div class="d-flex justify-content-center mb-4">
+                <a class="navbar-brand d-flex align-items-center gap-1 m-0 py-0" routerLink="/dashboard">
+                  <img src="assets/img/logo.png" alt="main_logo" class="brand-logo"/>
+                   <span class="brand-text fs-7 align-middle">SolidCorn</span>
+                  </a>
+                </div>
+
+              <div class="account-text">
+                <h1>Check your email</h1>
+                <p style="color: gray">
+                  We sent a reset link to <b>{{email}}</b> <br>
+                  enter 5 digit code that mentioned in the email
+                </p>
+              </div>
+              <div class="card-body">
+                <form [formGroup]="otpForm" (ngSubmit)="verify()">
+                  <div class="otp-container" formArrayName="otp">
+                    <input
+                      *ngFor="let ctrl of otpControls.controls; let i = index"
+                      #otpInput
+                      class="otp-input"
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="1"
+                      autocomplete="off"
+                      [formControlName]="i"
+                      (keydown)="onKeyDown($event, i)"
+                    />
+                  </div>
+                  <button class="btn btn-success w-100 mt-3" [disabled]="loading || otpForm.invalid || otpControls.value.join('').length !== otpLength">
+                    <span *ngIf="!loading">Verify OTP</span>
+                    <span *ngIf="loading">
+                      <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                      Verifying...
+                    </span>
+                  </button>
+                  <p class="signup-text">
+            Haven’t got the OTP yet?
+            <button class="link-button font-weight-bold onmouse" type="button" [disabled]="resending" (click)="resendOtp()">
+              {{ resending ? 'Sending...' : 'Resend OTP' }}
+            </button></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

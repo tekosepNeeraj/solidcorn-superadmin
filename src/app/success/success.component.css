@@ -1,0 +1,90 @@
+
+.card-plain {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* ===== Account Text ===== */
+.account-text {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.account-text h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.account-text p {
+  font-size: 0.95rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ===== Success Icon ===== */
+.success-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.success-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #219ebc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 2rem;
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+}
+
+/* ===== Vibrate Animation ===== */
+.vibrate {
+  animation: vibrate 0.6s linear;
+}
+
+@keyframes vibrate {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* ===== Login Button ===== */
+.login-btn {
+  display: block;
+  width: 100%;
+  background: #38bdf8;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-top: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #0ea5e9;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(14, 165, 233, 0.3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 576px) {
+  .brand-text {
+    font-size: 1.5rem;
+  }
+
+  .success-circle {
+    width: 70px;
+    height: 70px;
+    font-size: 1.75rem;
+  }
+}

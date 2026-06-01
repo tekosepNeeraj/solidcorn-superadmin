@@ -1,0 +1,98 @@
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+.input-wrapper .icon-left + input {
+  padding-left: 40px;
+}
+
+.icon-left,
+.icon-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 14px;
+}
+
+.icon-left {
+  left: 12px;
+}
+
+.icon-right {
+  right: 12px;
+  cursor: pointer;
+}
+
+.head-text h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.head-text p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .head-text h1 {
+    font-size: 24px;
+  }
+
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+}
+.signup-text {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.signup-text a {
+  color: #219ebc;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.logo {
+  margin-bottom: 5px;
+  text-align: center;
+}
+.logo h1 {
+  font-size: 32px;
+  color: #ee713f;
+  font-weight: bold;
+}
+.card-footer{
+  text-decoration: underline;
+  color: #219ebc;
+}
+
+.auth-link {
+  color: #219ebc;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  color: #176f85;
+  text-decoration: underline;
+}
+
+.auth-primary-btn {
+  background: #219ebc;
+  border: 1px solid #219ebc;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.auth-primary-btn:hover,
+.auth-primary-btn:focus {
+  background: #176f85;
+  border-color: #176f85;
+  color: #ffffff;
+}

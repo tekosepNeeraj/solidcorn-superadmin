@@ -1,0 +1,39 @@
+      <div class="dropup action-menu" data-bs-boundary="viewport">
+            <a href="javascript:void(0);"
+            class="text-black"
+            id="dropdownMenuLink" 
+            data-bs-toggle="dropdown" 
+            aria-expanded="false"
+            style="text-decoration: none; padding: 5px;">
+            <i class="fa fa-ellipsis-h"></i>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3" aria-labelledby="dropdownMenuLink">
+            @if (leadData?.customFieldValues?.length) {
+
+            @for (item of leadData.customFieldValues; track item.id) {
+
+                @if (item?.field?.type === 'phone') {
+                            <li><a class="dropdown-item py-2" [href]="'tel:' + item.value"><i class="fa fa-phone me-2 text-primary"></i> Call</a></li>
+                            <li><a class="dropdown-item py-2" [href]="'https://wa.me/' + item.value" target="_blank"><i class="fa fa-whatsapp me-2 text-success"></i> WhatsApp</a></li>
+                        }
+                }
+            }
+            <li><a class="dropdown-item py-2" (click)="onSendEmail(leadData?.customFieldValues)"><i class="fa fa-envelope me-2 text-info"></i>Send Email</a></li>
+            <li><a class="dropdown-item py-2 cursor-pointer" (click)="onEdit(leadData, leadData.id)">
+            <i class="fa fa-edit me-2" style="color: #219EBC"></i>Edit
+            </a>
+            </li>
+            <li>
+            <a class="dropdown-item py-2 cursor-pointer" (click)="onSmartDetail(leadData.id)">
+            <i class="fa fa-magic me-2" style="color: #1D9E75"></i>AI Smart CRM
+            </a>
+            </li>
+            <li> <a class="dropdown-item py-2 cursor-pointer text-danger" (click)="onDelete($event, leadData.id, leadData.fieldMap.manager_name)">
+            <i class="fa fa-trash me-2" style="color: red"></i> Delete</a>
+            </li>
+            <li>
+           <a class="dropdown-item py-2" (click)="openSidebar(leadData.id,leadData)"><i class="pi pi-history me-1" style="color: blue"></i> History</a>
+            </li>
+        </ul>
+        </div>
+       <app-drawer [(visible)]="showSidebar" [idLead]="leadData.id" [leadNoteListing]="notesLeads"  (noteSaved)="saveLeadNote($event)"></app-drawer>

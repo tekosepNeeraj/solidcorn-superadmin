@@ -1,0 +1,108 @@
+<div class="card-body px-4 py-3" *ngIf="form">
+
+  <!-- Business Identity -->
+  <div class="v-section">
+    <p class="v-title">Business identity</p>
+    <div class="v-row">
+      <div class="v-field">
+        <label>Business name</label>
+        <p [class.empty]="!form.value.business?.name">
+          {{ form.value.business?.name || '—' }}
+        </p>
+      </div>
+      <div class="v-field">
+        <label>Tagline</label>
+        <p [class.empty]="!form.value.business?.shortDescription">
+          {{ form.value.business?.shortDescription || '—' }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Communication -->
+  <div class="v-section">
+    <p class="v-title">Communication</p>
+    <div class="v-row">
+      <div class="v-field">
+        <label>Email</label>
+        <p [class.empty]="!form.value.business?.contact?.email">
+          {{ form.value.business?.contact?.email || '—' }}
+        </p>
+      </div>
+      <div class="v-field">
+        <label>Phone</label>
+        <p [class.empty]="!form.value.business?.contact?.phone">
+          {{ form.value.business?.contact?.phone || '—' }}
+        </p>
+      </div>
+      <div class="v-field">
+        <label>WhatsApp</label>
+        <p [class.empty]="!form.value.business?.contact?.whatsapp">
+          {{ form.value.business?.contact?.whatsapp || '—' }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social -->
+  <div class="v-section">
+    <p class="v-title">Social presence</p>
+    <div class="social-row">
+      <span class="social-pill" *ngIf="form.value.user?.socialLinks?.instagram">
+        <span class="social-dot"></span>
+        {{ form.value.user?.socialLinks?.instagram }}
+      </span>
+      <span class="social-pill" *ngIf="form.value.user?.socialLinks?.twitter">
+        <span class="social-dot"></span>
+        {{ form.value.user?.socialLinks?.twitter }}
+      </span>
+      <span class="social-pill" *ngIf="form.value.user?.socialLinks?.linkedin">
+        <span class="social-dot"></span>
+        {{ form.value.user?.socialLinks?.linkedin }}
+      </span>
+      <span class="social-pill" *ngIf="form.value.user?.socialLinks?.facebook">
+        <span class="social-dot"></span>
+        {{ form.value.user?.socialLinks?.facebook }}
+      </span>
+      <p class="empty" *ngIf="!form.value.user?.socialLinks?.instagram &&
+                               !form.value.user?.socialLinks?.twitter &&
+                               !form.value.user?.socialLinks?.linkedin &&
+                               !form.value.user?.socialLinks?.facebook">—</p>
+    </div>
+  </div>
+
+  <!-- Location -->
+  <div class="v-section">
+    <p class="v-title">Business location</p>
+    <div class="v-row">
+      <div class="v-field">
+        <label>Address</label>
+        <p [class.empty]="!form.value.business?.location?.address">
+          {{ form.value.business?.location?.address || '—' }}
+        </p>
+      </div>
+      <div class="v-field">
+        <label>City</label>
+        <p [class.empty]="!form.value.business?.location?.city">
+          {{ form.value.business?.location?.city || '—' }}
+        </p>
+      </div>
+      <div class="v-field">
+        <label>State</label>
+        <p [class.empty]="!form.value.business?.location?.state">
+          {{ form.value.business?.location?.state || '—' }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="v-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+    <p class="v-title">About business</p>
+    <p class="v-description" [innerHTML]="form.value.business?.longDescription"
+      [class.empty]="!form.value.business?.longDescription">
+      {{ form.value.business?.longDescription ? '' : '—' }}
+    </p>
+  </div>
+
+</div>

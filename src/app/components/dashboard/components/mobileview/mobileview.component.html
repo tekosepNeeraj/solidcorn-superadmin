@@ -1,0 +1,64 @@
+ <div class="iphone-frame">
+    <div class="iphone-bezel">
+        <div class="iphone-screen">
+            <div class="dynamic-island"></div>
+            <div class="mobile-preview">
+                <div class="banner">
+                    <img
+                        [src]="users?.coverImage ?  users.coverImage : 'assets/img/banner.png'"
+                        alt="Banner">
+                </div>
+                <div class="profile">
+                    <img class="avatar"
+     [src]="users?.profileImage ? users.profileImage : 'assets/img/avtar.jpg'"
+     alt="Avatar">                
+                    <h2>{{ business?.name || 'Your Business Name' }}</h2>
+                    <p>{{ business?.shortDescription || 'Short description will appear here.' }}</p>
+                </div>
+                <h3 class="section-title">Our Products</h3>
+                <div class="products">
+                    @if(productListing?.length){
+                        @for(prd of productListing; track prd.id){
+                        <div class="product-card">
+                            <img [src]="prd.thumbnail" [alt]="prd.name">
+                            <h4>{{prd.name}}</h4>
+                            @if(prd.price){
+                            <small>₹{{ prd.price }}</small>
+                            }
+                            @if(prd.reviewCount>0){
+                            <span>{{prd.reviewCount}} reviews</span>
+                            }
+                            <button>Buy Now</button>
+                        </div>
+                        }
+                    } @else {
+                        <div class="empty-preview">Products will appear here.</div>
+                }
+                </div>
+                <h3 class="section-title">Customer Reviews</h3>
+                @for(rvw of reviews; track rvw.id ){
+                <div class="card-box review">
+                    <strong>{{rvw.visitorName}}</strong>
+                    <span [innerHTML]="rvw.rating | starhtml"></span>
+                    <p>{{rvw.comment}}</p>
+                </div>
+                } @empty {
+                <div class="card-box review">
+                    <strong>No reviews yet</strong>
+                    <p>Customer reviews will appear here.</p>
+                </div>
+                }
+
+                <div class="card-box about-card">
+                    <h3>About Us</h3>
+                    <p [innerHTML]="business?.longDescription  || 'Long description about your business will appear here'"></p>
+                </div>
+            </div>
+
+            <div class="bottom-actions">
+                <button class="btn-call" (click)="Onclick()">Update</button>
+                <button class="btn-buy" (click)="sharing()">Share Now</button>
+            </div>
+        </div>
+    </div>
+</div>

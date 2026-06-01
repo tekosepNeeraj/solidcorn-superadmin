@@ -1,0 +1,83 @@
+<p-sidebar
+  [(visible)]="visible"
+  position="right"
+  (onHide)="close()"
+  styleClass="profile-sidebar"
+>
+  <div class="sidebar-layout">
+    <!-- HEADER -->
+    <div class="profile-header">
+      <div class="tabs">
+        <button
+          class="tab-btn"
+          [class.active]="activeTab === 'details'"
+          (click)="activeTab = 'details'"
+        >
+          Details
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="activeTab === 'notes'"
+          (click)="activeTab = 'notes'"
+        >
+          Notes
+        </button>
+      </div>
+    </div>
+
+    <!-- NOTES TAB -->
+    <div *ngIf="activeTab === 'notes'" class="chat-scroll" #chatContainer>
+      <div class="chat-bubble" *ngFor="let msg of leadNoteListing">
+        <p class="msg-text">{{ msg.note }}</p>
+
+        <span class="time">
+          {{ msg.createdAt | date: "dd MMM yyyy · hh:mm a" }}
+        </span>
+      </div>
+    </div>
+
+    <!-- DETAILS TAB -->
+
+    <div *ngIf="activeTab === 'details'" class="details-scroll">
+      <div class="details-grid">
+        <div class="details-item" *ngFor="let item of infoLead">
+          <span class="label">
+            {{ item.label }}
+          </span>
+
+          <span class="value">
+            {{ item.value || "-" }}
+          </span>
+        </div>
+        <div class="empty-details" *ngIf="!infoLead.length">
+          No lead details found.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- class="note-box ng-star-inserted" -->
+  <!-- ADD NOTE BUTTON -->
+  <div class="sidebar-footer" *ngIf="activeTab === 'notes' && !noteOpen">
+    <button class="btn btn-success add-note-btn" (click)="openNote()">
+      + Add Note
+    </button>
+  </div>
+
+  <!-- NOTE INPUT -->
+  <div class="note-box " style="margin-top:280px" *ngIf="noteOpen && activeTab === 'notes'">
+    <textarea
+      rows="3"
+      placeholder="Write a note..."
+      [(ngModel)]="noteText"
+    ></textarea>
+
+    <div class="d-flex justify-content-end gap-2 mt-2">
+      <button class="btn btn-light" (click)="closeNote()">Cancel</button>
+
+      <button class="btn btn-primary save-btn" (click)="saveNote()">
+        Save Note
+      </button>
+    </div>
+  </div>
+</p-sidebar>

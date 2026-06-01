@@ -1,0 +1,124 @@
+<div class="upgrade-wrapper">
+  <div class="row">
+    <div class="col-lg-8">
+  <div class="upgrade-header text-center">
+     <h6>{{title}}</h6>
+     <p>{{description}}</p>
+  </div>
+  </div>
+<div class="col-lg-4">
+<div class="upgrade-header d-flex flex-column align-items-end mb-4 px-4">
+    <label class="fw-bold text-muted small mb-1">Length of Subscription</label>
+    <select 
+        class="form-select shadow-sm" 
+        style="width: 160px; cursor: pointer; border-radius: 8px;"
+        #duration 
+        (change)="onChangeOption(duration.value)">
+        <option value="1">1 Month</option>
+        <option value="12">1 Year</option>
+        <option value="24">2 Year</option>
+        <option value="48">4 Year</option>
+    </select>
+</div>
+</div>
+</div>
+
+  <div class="row g-4 upgrade-plans mt-2">
+
+    <div class="col-md-4">
+      <div class="plan-card popular" [class.active]="selectedPlan === 'growth'" (click)="setSelectedPlan('growth')">
+      <span class="popular-badge">POPULAR</span>
+        <h6 class="plan-title">Growth</h6>
+
+          @if(plans.growth.discountAmount > 0) {
+            <h6 class="price">
+                 <span class="old-price">
+              ₹ {{ plans.growth.amount | number:'1.0-0' }} <span class="per"></span>
+            </span> ₹{{ plans.growth.discountAmount | number:'1.0-0' }} <span class="per">/ Month</span>
+            </h6>
+          } @else {
+            <h6 class="price">
+              ₹{{ plans.growth.amount | number:'1.0-0' }} <span class="per">/ Month</span>
+            </h6>
+          }
+     
+        <div class="plan-features">
+        <ul class="list-unstyled mb-0">
+         <li class="fontSize"> <i class="fa fa-check me-2"></i>Up to 5 Users</li>
+          <li class="fontSize"> <i class="fa fa-check me-2"></i>Unlimited Products / Assets</li>
+          <li class="fontSize" ><i class="fa fa-check me-2"></i>Lead Pipelines & Automations</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>Custom Fields Support</li>
+          <li class="fontSize" ><i class="fa fa-check me-2"></i>Basic Role & Permissions</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>Unlimited Follow-up Notes</li>
+           <li class="fontSize"><i class="fa fa-check me-2"></i>Logo Branding</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>Dynamic Reports (Limited)</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>Business Dashboard & Analytics</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>Reviews & Feedback</li>
+          <li class="fontSize" ><i class="fa fa-check me-2"></i>AI Social Media Sharing</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div
+        class="plan-card"
+        [class.active]="selectedPlan === 'business'"
+        (click)="setSelectedPlan('business')">
+        <h6 class="plan-title">Business</h6>
+            @if(plans.business.discountAmount > 0) {
+            <h6 class="price"> <span class="old-price">
+              ₹{{ plans.business.amount | number:'1.0-0' }} <span class="per"></span>
+            </span>
+              ₹{{ plans.business.discountAmount | number:'1.0-0' }} <span class="per">/ Month</span>
+            </h6>
+          } @else {
+            <h6 class="price">
+              ₹{{ plans.business.amount | number:'1.0-0' }} <span class="per">/ Month</span>
+            </h6>
+          }
+      
+        <div class="plan-features">
+        <ul class="list-unstyled mb-0">
+          <li class="fontSize" ><i class="fa fa-check me-2"></i>Up to 20 Users</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>Unlimited Product Catalog</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>White-Label Dashboard </li>
+          <li class="fontSize"> <i class="fa fa-check me-2"></i>Advanced Role & Permissions</li>
+          <li class="fontSize"> <i class="fa fa-check me-2"></i>Advanced Lead Pipelines & Automations </li>
+          <li class="fontSize"> <i class="fa fa-check me-2"></i>Advanced Analytics & Reports</li>
+          <li class="fontSize"> <i class="fa fa-check me-2"></i>Dynamic Custom Fields</li>
+          <li class="fontSize"> <i class="fa fa-check me-2"></i> Unlimited Follow-up Notes</li>
+          <li class="fontSize"> <i class="fa fa-check me-2"></i>AI Social Media Sharing</li>
+          <li class="fontSize"><i class="fa fa-check me-2"></i>Agent Calling Assistance</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+
+<div class="col-md-4">
+  <div
+    class="plan-card d-flex flex-column" 
+    [class.active]="selectedPlan === 'customize'"
+    (click)="setSelectedPlan('customize')"
+    style="min-height: 100%;"> <h6 class="plan-title">Customize</h6>
+    
+    <div class="plan-features flex-grow-1">
+      <ul class="list-unstyled mb-0">
+        <li class="fontSize"><i class="fa fa-check me-2"></i>Dialer</li>
+        <li class="fontSize"><i class="fa fa-check me-2"></i>Any Advance Feature etc</li>
+      </ul>
+    </div>
+
+    <div class="mt-auto pt-3">
+      <button class="btn btn-success w-100 py-2" style="border-radius: 8px;">
+        Contact to sales
+      </button>
+    </div>
+    
+  </div>
+</div>
+  </div>
+  <div class="d-flex justify-content-end gap-3 mt-3">
+    <button class="btn btn-light px-4" (click)="closeDialog()">Cancel</button>
+    <button class="btn btn-success px-4" (click)="proceed()" [disabled]="buttonDisabled">Proceed</button>
+  </div>
+</div>

@@ -1,0 +1,405 @@
+.lead-detail-page {
+  display: block;
+}
+
+.detail-header,
+.insight-card,
+.detail-card,
+.state-card {
+  background: #ffffff;
+  border: 1px solid #eef0f4;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+}
+
+.detail-header h5 {
+  margin: 8px 0 4px;
+  color: #111827;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.btn-link-back,
+.btn-soft,
+.btn-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-link-back {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+}
+
+.btn-soft {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #344767;
+}
+
+.btn-primary-action {
+  padding: 8px 16px;
+  border: 1px solid #219ebc;
+  background: #219ebc;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-primary-action:disabled,
+.btn-soft:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.detail-actions,
+.card-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.state-card {
+  padding: 20px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.state-card.error {
+  color: #dc2626;
+}
+
+.insight-card {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+}
+
+.insight-title,
+.section-heading,
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.insight-title {
+  margin-bottom: 14px;
+}
+
+.insight-title span:first-child,
+.section-heading h6 {
+  margin: 0;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.temperature-badge,
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.temperature-badge.hot {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.temperature-badge.warm {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.temperature-badge.cold {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.insight-grid > div {
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.insight-grid small,
+.section-heading span,
+.timeline-item small,
+.task-item small {
+  display: block;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.insight-grid strong {
+  display: block;
+  margin-top: 6px;
+  color: #111827;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.score-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.score-reasons span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e6f7fb;
+  color: #176f85;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.detail-card {
+  padding: 18px;
+}
+
+.fields-card {
+  margin-bottom: 16px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-item {
+  min-height: 70px;
+  padding: 12px;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.field-item small {
+  display: block;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.field-item strong {
+  display: block;
+  margin-top: 6px;
+  color: #111827;
+  font-size: 14px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.transcript-box {
+  min-height: 170px;
+  resize: vertical;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.card-footer-actions {
+  margin-top: 12px;
+}
+
+.timeline-list,
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-item,
+.task-item,
+.log-item {
+  padding: 12px;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.timeline-item p,
+.task-item p {
+  margin: 0;
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.note-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.note-meta span,
+.next-action {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.next-action {
+  margin-top: 6px;
+}
+
+.task-item {
+  align-items: flex-start;
+}
+
+.task-badges {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.task-item h6 {
+  margin: 0 0 4px;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.task-item small {
+  margin-top: 8px;
+}
+
+.table th {
+  color: #6b7280;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.table td {
+  color: #374151;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.draft-message {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.log-item strong {
+  display: block;
+  color: #111827;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.log-item small {
+  display: block;
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.empty-state,
+.empty-table {
+  padding: 18px;
+  color: #9ca3af;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 992px) {
+  .detail-header,
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-header {
+    flex-direction: column;
+  }
+
+  .detail-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .insight-grid,
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-header,
+  .insight-card,
+  .detail-card {
+    padding: 16px;
+  }
+}

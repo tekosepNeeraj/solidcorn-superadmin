@@ -1,0 +1,60 @@
+.account-text {
+  text-align: center;
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+.account-text h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.account-text p {
+  font-size: 14px;
+  color: gray;
+  margin: 0;
+}
+.otp-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.otp-input {
+  width: 45px;
+  height: 45px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.otp-input:focus {
+  border-color: #219ebc;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(33, 158, 188, 0.16);
+}
+
+.btn-success {
+  background: #219ebc;
+  border-color: #219ebc;
+  font-weight: 700;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background: #176f85;
+  border-color: #176f85;
+}
+
+.link-button {
+  border: 0;
+  background: transparent;
+  color: #219ebc;
+  padding: 0;
+}
+
+.link-button:disabled {
+  opacity: 0.65;
+}

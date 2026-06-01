@@ -1,0 +1,85 @@
+<nav
+  class="navbar navbar-main navbar-expand-lg px-1 shadow-none border-radius-xl"
+  id="navbarBlur"
+  navbar-scroll="true"
+>
+  <div class="container-fluid px-1 header" id="stickyHeader">
+    <div
+      class="header-section dashboard-align d-flex align-items-center w-100"
+      *ngIf="header?.type === 'LISTING'"
+    >
+    <button class="btn btn-link d-xl-none" (click)="openMenu()">
+          <i class="fa fa-bars fs-1"></i>
+        </button>
+      <div class="d-flex align-items-center gap-2">
+        <div class="header-text" *ngIf="!header?.welcome">
+          <h1>{{ header?.title }}</h1>
+          <p>{{ header?.subtitle }}</p>
+        </div>
+        <div class="header-text" *ngIf="header?.welcome">
+          <h1>{{ header?.welcome }}, {{ loginWelcomeName }}</h1>
+        </div>
+      </div>
+
+      <div class="ms-auto d-flex align-items-center gap-3 header-actions">
+        <div *ngIf="header?.showSearch" class="header-search classy-search"
+        [class.mobile-active]="isMobileSearchOpen">
+          <i class="fa fa-search" (click)="openMobileSearch()"></i>
+
+          <input
+            type="search"
+            class="search-input"
+            [formControl]="searchControl"
+            placeholder="Search anything..."
+          />
+          <i
+            class="fa fa-times close-search"
+            *ngIf="isMobileSearchOpen"
+            (click)="closeMobileSearch()"
+          ></i>
+        </div>
+        <!-- <a href="https://solidcorn.com/profile" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <i class="fa fa-eye "></i> Business Profile
+        </a> -->
+         <!-- (click)="handleAction(header?.buttonAction)" -->
+            <!-- (click)="handleAction(header?.buttonAction)"  -->
+        <a
+          *ngIf="header?.buttonLabel"
+          href="javascript:void(0)"
+          class="btn btn-success"
+         (click)="handleAction(header?.buttonAction)"
+        >
+          <i class="fa fa-plus add-btn"></i> 
+          <span class="btn-text">{{ header?.buttonLabel }}</span>
+        </a>
+        
+      </div>
+    </div>
+    <div class="collapse navbar-collapse" id="navbar"></div>
+  </div>
+</nav>
+<div
+  class="header-blur-backdrop"
+  *ngIf="isMobileSearchOpen"
+  (click)="closeMobileSearch()"
+></div>
+<div
+  class="page-header-custom dashboard-align"
+  *ngIf="header?.type === 'BREADCRUMB' && header?.breadcrumbs?.length"
+>
+  <div class="breadcrumb-custom">
+    <img src="assets/img/layout-list.svg" alt="icon" />
+
+    <ng-container *ngFor="let item of header?.breadcrumbs; let last = last">
+      <a *ngIf="!last && item.link" [routerLink]="item.link">
+        {{ item.label }}
+      </a>
+
+      <span *ngIf="last" class="breadcrumb-current">
+        {{ item.label }}
+      </span>
+
+      <span *ngIf="!last" class="breadcrumb-separator">›</span>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+            
+<div class="d-flex mb-2">
+    <span class="me-2 text-sm font-weight-bold text-dark">{{reviewTitle}}</span>
+    <span class="ms-auto text-sm font-weight-bold">{{rvs}}%</span>
+</div>
+<div class="progress progress-md">
+    <div class="progress-bar bg-primary" role="progressbar"
+        [style.width.%]="rvs"
+        [attr.aria-valuenow]="rvs" aria-valuemin="0" aria-valuemax="100">
+    </div>
+</div>
+                    

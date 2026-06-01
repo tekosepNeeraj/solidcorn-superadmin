@@ -1,0 +1,185 @@
+<app-body>
+  <form [formGroup]="productForms">
+
+    <!-- ===== Section: Basic Info ===== -->
+    <div class="form-section mb-4">
+      <div class="form-section-header mb-3">
+        <h6 class="section-title">Basic Information</h6>
+        <hr class="section-divider" />
+      </div>
+      <div class="row g-3">
+
+        <div class="col-lg-4 col-md-6 col-12">
+          <label class="form-label fw-semibold">Name <span class="text-danger">*</span></label>
+          <input type="text" formControlName="name" class="form-control" placeholder="Enter product name"
+            [class.is-invalid]="(f['name'].touched || f['name'].dirty) && f['name'].invalid" />
+          <app-form-errors [control]="f['name']" label="Name" [submitted]="submitted"></app-form-errors>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-12">
+          <label class="form-label fw-semibold">SKU / Code <span class="text-danger">*</span></label>
+          <input type="text" formControlName="sku" class="form-control" placeholder="Enter SKU or unique code"
+            [class.is-invalid]="(f['sku'].touched || f['sku'].dirty) && f['sku'].invalid" />
+          <app-form-errors [control]="f['sku']" label="SKU / Code" [submitted]="submitted"></app-form-errors>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-12">
+          <label class="form-label fw-semibold">Brand <span class="text-danger">*</span></label>
+          <input type="text" formControlName="brand" class="form-control" placeholder="Enter brand name"
+            [class.is-invalid]="(f['brand'].touched || f['brand'].dirty) && f['brand'].invalid" />
+          <app-form-errors [control]="f['brand']" label="Brand" [submitted]="submitted"></app-form-errors>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== Section: Pricing ===== -->
+    <div class="form-section mb-4">
+      <div class="form-section-header mb-3">
+        <h6 class="section-title">Pricing</h6>
+        <hr class="section-divider" />
+      </div>
+      <div class="row g-3">
+
+        <div class="col-lg-4 col-md-6 col-12">
+          <label class="form-label fw-semibold">Display Price / MRP <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text">₹</span>
+            <input type="number" formControlName="mrp" [appAutoslug]="productForms.get('price')"
+              class="form-control" placeholder="0.00"
+              [class.is-invalid]="(f['mrp'].touched || f['mrp'].dirty) && f['mrp'].invalid" />
+          </div>
+          <app-form-errors [control]="f['mrp']" label="MRP" [submitted]="submitted"></app-form-errors>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-12">
+          <label class="form-label fw-semibold">Sell Price / Charges <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text">₹</span>
+            <input type="number" formControlName="price" class="form-control" placeholder="0.00"
+              [class.is-invalid]="(f['price'].touched || f['price'].dirty) && f['price'].invalid" />
+          </div>
+          <app-form-errors [control]="f['price']" label="Price" [submitted]="submitted"></app-form-errors>
+        </div>
+
+        <!-- Is Starting Price Toggle -->
+        <div class="col-lg-4 col-md-6 col-12">
+          <label class="form-label fw-semibold">Is Starting Price</label>
+          <div class="form-control d-flex align-items-center justify-content-between"
+            [class.is-invalid]="(f['isStartingPrice'].touched || f['isStartingPrice'].dirty) && f['isStartingPrice'].invalid">
+            <span class="text-muted small">
+              {{ f['isStartingPrice'].value === 'true' || f['isStartingPrice'].value === true ? 'Yes — Starting Price' : 'No — Fixed Price' }}
+            </span>
+            <div class="form-check form-switch mb-0 ms-2">
+              <input class="form-check-input" type="checkbox" role="switch"
+                formControlName="isStartingPrice"
+                [checked]="f['isStartingPrice'].value === 'true' || f['isStartingPrice'].value === true"
+                (change)="onToggleStartingPrice($event)" />
+            </div>
+          </div>
+          <app-form-errors [control]="f['isStartingPrice']" label="Is Starting Price" [submitted]="submitted"></app-form-errors>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== Section: Settings ===== -->
+    <div class="form-section mb-4">
+      <div class="form-section-header mb-3">
+        <h6 class="section-title">Settings</h6>
+        <hr class="section-divider" />
+      </div>
+      <div class="row g-3">
+
+        <!-- Status Toggle -->
+        <div class="col-lg-3 col-md-6 col-12">
+          <label class="form-label fw-semibold">Status <span class="text-danger">*</span></label>
+          <div class="form-control d-flex align-items-center justify-content-between"
+            [class.is-invalid]="(f['isActive'].touched || f['isActive'].dirty) && f['isActive'].invalid">
+            <span class="text-muted small">
+              {{ f['isActive'].value === 'true' || f['isActive'].value === true ? 'Active' : 'Inactive' }}
+            </span>
+            <div class="form-check form-switch mb-0 ms-2">
+              <input class="form-check-input" type="checkbox" role="switch"
+                formControlName="isActive"
+                [checked]="f['isActive'].value === 'true' || f['isActive'].value === true"
+                (change)="onToggleStatus($event)" />
+            </div>
+          </div>
+          <app-form-errors [control]="f['isActive']" label="Status" [submitted]="submitted"></app-form-errors>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-12">
+          <label class="form-label fw-semibold">Button Label <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="buttonLabel" placeholder="e.g. Order Now"
+            [class.is-invalid]="(f['buttonLabel'].touched || f['buttonLabel'].dirty) && f['buttonLabel'].invalid" />
+          <app-form-errors [control]="f['buttonLabel']" label="Button Label" [submitted]="submitted"></app-form-errors>
+        </div>
+
+        <div class="col-lg-6 col-md-12 col-12">
+          <label class="form-label fw-semibold">Journey URL</label>
+          <input type="text" class="form-control" formControlName="journeyUrl" placeholder="https://..."
+            [class.is-invalid]="(f['journeyUrl'].touched || f['journeyUrl'].dirty) && f['journeyUrl'].invalid" />
+          <app-form-errors [control]="f['journeyUrl']" label="Journey URL" [submitted]="submitted"></app-form-errors>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== Section: Description ===== -->
+    <div class="form-section mb-4">
+      <div class="form-section-header mb-3">
+        <h6 class="section-title">Description</h6>
+        <hr class="section-divider" />
+      </div>
+      <div class="row g-3">
+        <div class="col-12">
+          <p-editor formControlName="description" [style]="{ height: '200px' }"
+            [class.is-invalid]="(f['description'].touched || f['description'].dirty) && f['description'].invalid" />
+          <app-form-errors [control]="f['description']" label="Description" [submitted]="submitted"></app-form-errors>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Section: Images ===== -->
+    <div class="form-section mb-4">
+      <div class="form-section-header mb-3">
+        <h6 class="section-title">Images <span class="text-muted fw-normal small">(max 5, up to 1000KB each)</span></h6>
+        <hr class="section-divider" />
+      </div>
+      <div class="row g-3">
+        <div class="col-12">
+          <input type="file" class="form-control" multiple accept="image/*" (change)="onImageSelect($event)" />
+        </div>
+        <div class="col-12" *ngIf="imagePreviews.length > 0">
+          <div class="row g-2 mt-1">
+            <div class="col-lg-2 col-md-3 col-sm-4 col-6"
+              *ngFor="let img of imagePreviews; let i = index">
+              <div class="position-relative rounded overflow-hidden border" style="height: 110px;">
+                <img [src]="img" class="w-100 h-100" style="object-fit: cover;" />
+                <button type="button"
+                  class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1 px-2 py-0"
+                  style="font-size: 11px; line-height: 1.6;"
+                  (click)="removeImage(i)">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Actions ===== -->
+    <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+      <app-button btnClass="btn btn-light px-4" btnLabel="Cancel" [btnDisabled]="false"
+        (btnClick)="handleAction('cancel', $event)"></app-button>
+      <app-button btnClass="btn btn-success px-4" [btnLabel]="btnLabel"
+        (btnClick)="handleAction(btnAction, $event)"></app-button>
+    </div>
+
+  </form>
+
+  <div *ngIf="loading" class="form-overlay">
+    <p-progressSpinner strokeWidth="6" ariaLabel="loading" [style]="{ width: '60px', height: '60px' }">
+    </p-progressSpinner>
+  </div>
+</app-body>

@@ -1,0 +1,97 @@
+/* REDUCE CARD PADDING */
+.card-header {
+  padding: 10px 14px !important;
+}
+
+.card.flex {
+  padding: 8px 12px !important;
+}
+
+/* TABLE HEADER (compact) */
+th {
+  padding: 10px 12px !important;
+  font-size: 10px !important;
+}
+
+/* TABLE ROW */
+tr[table-body] {
+  height: auto;
+}
+
+/* TABLE CELLS */
+td {
+  padding: 10px 12px !important;
+}
+
+/* TEXT SIZE COMPACT */
+h6.text-sm {
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.text-xs {
+  font-size: 10px !important;
+}
+
+/* IMAGE SMALL */
+.avatar {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px;
+}
+
+/* REDUCE GAP INSIDE FLEX */
+.d-flex.px-2.py-1 {
+  padding: 4px 6px !important;
+  gap: 8px;
+}
+
+/* DESCRIPTION TEXT */
+td p {
+  font-size: 11px;
+  margin-bottom: 0;
+  line-height: 1.3;
+}
+
+/* ACTION ICONS COMPACT */
+.pi {
+  padding: 5px;
+  font-size: 13px !important;
+}
+
+/* PAGINATION COMPACT */
+.card.flex {
+  padding: 6px 10px !important;
+}
+
+/* REMOVE EXTRA MARGIN */
+.mb-4 {
+  margin-bottom: 12px !important;
+}
+
+.mb-3 {
+  margin-bottom: 8px !important;
+}
+
+/* TABLE WRAPPER */
+.table-responsive {
+  padding: 0 !important;
+}
+
+/* LOADER / SKELETON */
+app-loader,
+app-skeleton {
+  padding: 6px 10px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  th, td {
+    padding: 8px !important;
+  }
+
+  .avatar {
+    width: 26px !important;
+    height: 26px !important;
+  }
+}

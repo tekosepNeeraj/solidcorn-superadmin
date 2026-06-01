@@ -1,0 +1,82 @@
+<div class="share-card">
+  <button class="close-icon" (click)="closeDialog()">
+    <i class="pi pi-times"></i>
+  </button>
+@if(!generatedImage){
+  <header class="business-header">
+    <span class="badge">Live Profile</span>
+    <h3 class="biz-name">{{businessName}}</h3>
+    <p class="biz-desc">{{sDescription}}</p>
+    <div class="biz-url">
+      <i class="pi pi-globe"></i>
+      <span>{{businessUrl}}</span>
+    </div>
+  </header>
+
+  <div class="main-actions">
+    <div class="copy-bar">
+      <input type="text" [value]="businessUrl" readonly>
+      <button (click)="copyLink()"><i class="pi pi-copy"></i></button>
+    </div>
+  </div>
+
+  <div class="social-grid">
+    <div class="social-box" (click)="shareWhatsApp()">
+      <div class="icon-wrap wa"><i class="pi pi-whatsapp"></i></div>
+      <span>WhatsApp</span>
+    </div>
+    <div class="social-box" (click)="shareFacebook()">
+      <div class="icon-wrap fb"><i class="pi pi-facebook"></i></div>
+      <span>Facebook</span>
+    </div>
+    <div class="social-box" (click)="shareTwitter()">
+      <div class="icon-wrap tw"><i class="pi pi-twitter"></i></div>
+      <span>X</span>
+    </div>
+  </div>
+}
+  <div class="creative-tools">
+    <label>Auto-Generate Creative</label>
+    <div class="tool-btns">
+      <button class="btn-story" (click)="generateStory()" [disabled]="isGeneratingStory">
+        <i class="pi pi-instagram"></i> {{isGeneratingStory ? 'Rendering...' : 'Story'}}
+      </button>
+      <button class="btn-post" (click)="generatePost()" [disabled]="isGeneratingPost">
+        <i class="pi pi-image"></i> {{isGeneratingPost ? 'Rendering...' : 'Post'}}
+      </button>
+    </div>
+  </div>
+
+
+  <div *ngIf="generatedImage" class="image-preview-area">
+    <div class="preview-info">
+      <span>Preview Generated</span>
+      <button class="clear-preview" (click)="generatedImage = ''">Remove</button>
+    </div>
+    <img [src]="generatedImage" class="final-img">
+    <button class="insta-share-btn" (click)="shareToInstagram(generatedImage)">
+      Share Now
+    </button>
+  </div>
+
+  <div class="hidden-canvas-container">
+    <div id="storyTemplate" class="story-template" [ngStyle]="{'background': storyBackground}">
+      <div class="brand-tag">{{businessName}}</div>
+      <img [src]="randomImage" crossorigin="anonymous" class="prod-img">
+      <div class="info-tag">
+        <h2>{{productName}}</h2>
+        <div class="price-tag">₹ {{price}}</div>
+        <p>{{sDescription}}</p>
+        <div class="footer-url">{{profileUrl}}</div>
+      </div>
+    </div>
+
+    <div id="postTemplate" class="post-template">
+      <h2>{{businessName}}</h2>
+      <img [src]="randomImage" crossorigin="anonymous" class="prod-img">
+      <h3>{{productName}}</h3>
+      <div class="price-tag">₹ {{price}}</div>
+      <p>{{sDescription}}</p>
+    </div>
+  </div>
+</div>

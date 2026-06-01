@@ -1,0 +1,156 @@
+<div class="profile-analytics-page">
+  <div class="analytics-hero">
+    <div>
+      <span class="analytics-kicker">Business Profile Intelligence</span>
+      <h5 class="analytics-title mb-1">Profile Analytics</h5>
+      <p class="analytics-subtitle mb-0">
+        Track visitor reach, product attention, leads, and contact clicks from your public profile.
+      </p>
+    </div>
+
+    <div class="period-control" role="group" aria-label="Analytics period">
+      <button
+        type="button"
+        class="period-btn"
+        *ngFor="let period of analyticsPeriods"
+        [class.active]="selectedAnalyticsPeriod === period"
+        [disabled]="isProfileAnalyticsLoading"
+        (click)="getProfileAnalytics(period)">
+        {{ period }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="profileAnalyticsError" class="analytics-error mt-3">
+    <div>
+      <strong>Analytics could not be loaded.</strong>
+      <span>{{ profileAnalyticsError }}</span>
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-primary" (click)="getProfileAnalytics()">
+      Retry
+    </button>
+  </div>
+
+  <div class="analytics-loading mt-3" *ngIf="isProfileAnalyticsLoading">
+    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+    Loading profile analytics...
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-xl col-lg-4 col-md-6 col-6" *ngFor="let card of analyticsSummaryCards">
+      <div class="profile-summary-card" [ngClass]="card.tone">
+        <div class="summary-icon">
+          <i [class]="card.icon"></i>
+        </div>
+        <span>{{ card.title }}</span>
+        <strong>{{ card.value | number }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-xl-7 col-12">
+      <div class="analytics-panel h-100">
+        <div class="analytics-panel-header">
+          <div>
+            <h6>Daily Views</h6>
+            <span>{{ selectedAnalyticsPeriod }} profile traffic trend</span>
+          </div>
+        </div>
+        <div *ngIf="profileAnalytics.dailyViews.length; else noDailyViews" class="analytics-chart">
+          <app-graph [chartType]="'line'" [records]="profileDailyViewsChart"></app-graph>
+        </div>
+        <ng-template #noDailyViews>
+          <div class="analytics-empty">No daily views recorded for this period.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="col-xl-5 col-12">
+      <div class="analytics-panel h-100">
+        <div class="analytics-panel-header">
+          <div>
+            <h6>Top Sources</h6>
+            <span>Where visitors are coming from</span>
+          </div>
+        </div>
+
+        <div *ngIf="profileAnalytics.topSources.length; else noSources" class="analytics-list">
+          <div class="source-row" *ngFor="let source of profileAnalytics.topSources">
+            <div class="source-meta">
+              <span>{{ formatAnalyticsLabel(source.source) }}</span>
+              <strong>{{ source.count | number }}</strong>
+            </div>
+            <div class="source-track">
+              <div
+                class="source-fill"
+                [style.width.%]="getBarPercent(source.count, profileAnalytics.topSources)">
+              </div>
+            </div>
+          </div>
+        </div>
+        <ng-template #noSources>
+          <div class="analytics-empty">No traffic source data yet.</div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-7 col-12">
+      <div class="analytics-panel h-100">
+        <div class="analytics-panel-header">
+          <div>
+            <h6>Top Products</h6>
+            <span>Products attracting views and leads</span>
+          </div>
+        </div>
+
+        <div class="table-responsive" *ngIf="profileAnalytics.topProducts.length; else noProducts">
+          <table class="table analytics-table align-items-center mb-0">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="text-end">Views</th>
+                <th class="text-end">Leads</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let product of profileAnalytics.topProducts">
+                <td>
+                  <span class="product-name">{{ product.productName || ('Product #' + product.productId) }}</span>
+                </td>
+                <td class="text-end">{{ product.views | number }}</td>
+                <td class="text-end">{{ product.leads | number }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ng-template #noProducts>
+          <div class="analytics-empty">No product engagement has been captured yet.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="col-lg-5 col-12">
+      <div class="analytics-panel h-100">
+        <div class="analytics-panel-header">
+          <div>
+            <h6>Click Breakdown</h6>
+            <span>Contact and conversion actions</span>
+          </div>
+        </div>
+
+        <div *ngIf="profileAnalytics.clickBreakdown.length; else noClicks" class="click-grid">
+          <div class="click-chip" *ngFor="let click of profileAnalytics.clickBreakdown">
+            <span>{{ formatAnalyticsLabel(click.eventType) }}</span>
+            <strong>{{ click.count | number }}</strong>
+          </div>
+        </div>
+        <ng-template #noClicks>
+          <div class="analytics-empty">No profile clicks recorded for this period.</div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

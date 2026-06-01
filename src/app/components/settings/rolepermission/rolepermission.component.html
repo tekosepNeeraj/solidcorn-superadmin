@@ -1,0 +1,101 @@
+ <div class="page-content">
+  <div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div
+          class="card-header pb-0 d-flex justify-content-between align-items-center">
+        </div>
+        <div class="card-body px-0 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            <table class="table align-items-center mb-0" *ngIf="loading">
+              <tbody>
+                <tr *ngFor="let i of [1,2,3,4,5]">
+                  <td><p-skeleton width="20px"></p-skeleton></td>
+                  <td><p-skeleton width="120px"></p-skeleton></td>
+                  <td><p-skeleton width="180px"></p-skeleton></td>
+                  <td><p-skeleton width="100px"></p-skeleton></td>
+                  <td><p-skeleton width="140px"></p-skeleton></td>
+                  <td><p-skeleton width="140px"></p-skeleton></td>
+                  <td class="text-center">
+                    <p-skeleton width="20px" height="20px" class="me-2"></p-skeleton>
+                    <p-skeleton width="20px" height="20px"></p-skeleton>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="table align-items-center mb-0"  *ngIf="!loading">
+              <thead>
+                <tr>
+                  <th
+                    class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">S
+                    No.</th>
+                  <th
+                    class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Role
+                    Name</th>
+                  <th
+                    class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Date</th>
+                  <th
+                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
+                  <th
+                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (roleList.length > 0) {
+                @for (rol of roleList |
+                slice:(currentPage-1)*rowsPerPage:(currentPage)*rowsPerPage; ;
+                track rol.id; let i = $index) {
+                <tr table-body>
+                  <td>{{(currentPage-1)* rowsPerPage+(i+1)}}</td>
+                  <td>
+                    <div class="d-flex px-2 py-1">
+                      <div>
+                      </div>
+                      <div class="d-flex flex-column justify-content-center">
+                        <h6 class="mb-0 text-sm">{{rol.name}}</h6>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span
+                      class="text-secondary text-xs font-weight-bold">{{rol.createdAt
+                      | date:'dd/MM/yyyy' }}</span>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <span
+                      class="badge badge-sm bg-gradient-success">Active</span>
+                  </td>
+                  @if(rol.name!=='OWNER'){
+                  <td class="align-middle">
+                    <i (click)="onUpdate(rol.id)" class="pi pi-pencil"
+                      style="font-size: 1rem ; color:blue"></i>
+                    &nbsp;
+                    <i (click)="onDelete($event,rol.id,rol.name)" class="pi pi-trash"
+                      style="font-size: 1rem;color: red;"></i>
+                  </td>
+                }
+                </tr>
+                }
+                }@else {
+                <div class="text-center text-gray-500 mt-4">
+                  No data found ...
+                </div>
+                }
+
+              </tbody>
+            </table>
+            <div class="card flex justify-center">
+              <p-paginator
+                [rows]="rowsPerPage"
+                [totalRecords]="roleList.length"
+                [first]="(currentPage-1) * rowsPerPage"
+                (onPageChange)="onPageChange($event)">
+              </p-paginator>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

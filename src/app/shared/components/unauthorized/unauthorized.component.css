@@ -1,0 +1,34 @@
+.not-authorized-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.trangle-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trangle-box i {
+  font-size: 80px;
+  color: #219ebc;
+}
+
+.message-box h1 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.message-box p {
+  color: #666;
+  font-size: 15px;
+  max-width: 400px;
+}
+
+.not-authorized-wrapper button {
+  padding: 8px 22px;
+}

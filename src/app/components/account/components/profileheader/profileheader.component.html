@@ -1,0 +1,29 @@
+<div class="prof-banner">
+  <img [src]="bannerPreview || '/assets/img/banner.png'" />
+  <label *ngIf="isEditMode" class="banner-edit-btn">
+    ✏️ <input type="file" hidden (change)="onUploadFile($event, 'COVER')" />
+  </label>
+</div>
+
+<!-- ✅ White bar — avatar margin-top pulls only the avatar up into banner -->
+<div class="prof-avatar-row">
+  <div class="d-flex align-items-center">
+    <div class="prof-avatar-wrap">
+      <img [src]="avatarPreview || '/assets/img/avtar.jpg'" class="prof-avatar" />
+      <label *ngIf="isEditMode" class="avatar-edit-btn">
+        ✏️ <input type="file" hidden (change)="onUploadFile($event, 'PROFILE')" />
+      </label>
+    </div>
+    <div class="prof-name-block">
+      <h3 class="prof-name">{{ name }}</h3>
+      <p class="prof-handle">{{ '@' + username }}</p>
+    </div>
+  </div>
+
+  <button
+    *ngIf="!isEditMode"
+    class="btn btn-outline-dark rounded-pill px-4 fw-bold"
+    (click)="edit.emit()">
+    Edit Settings
+  </button>
+</div>

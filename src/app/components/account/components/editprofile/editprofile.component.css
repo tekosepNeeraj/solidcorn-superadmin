@@ -1,0 +1,147 @@
+.f-section {
+  background: #fff;
+  border: 0.5px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.f-section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.f-title {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #888;
+  margin: 0;
+}
+
+.f-hr {
+  border: none;
+  border-top: 0.5px solid #ebebeb;
+  margin: 6px 0 1rem;
+}
+
+.f-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.f-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.f-full {
+  grid-column: 1 / -1;
+}
+
+.f-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #777;
+  text-transform: uppercase;
+}
+
+.f-input {
+  height: 36px;
+  border-radius: 8px;
+  border: 0.5px solid #ddd;
+  background: #f9f9f9;
+  color: #111;
+  font-size: 13px;
+  padding: 0 12px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.f-input:focus {
+  border-color: #aaa;
+  background: #fff;
+}
+
+.video-row {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state {
+  font-size: 13px;
+  color: #aaa;
+  margin: 0;
+  padding: 0.25rem 0;
+}
+
+.btn-remove {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 0.5px solid #fca5a5;
+  background: transparent;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-remove:hover { background: #fff5f5; }
+
+.btn-add-field {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 0.5px solid #ddd;
+  background: #f5f5f5;
+  color: #444;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-add-field:hover { background: #efefef; }
+
+.f-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 1rem;
+  border-top: 0.5px solid #ebebeb;
+  margin-top: 0.25rem;
+}
+
+.btn-cancel {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 0.5px solid #ddd;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-save {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: none;
+  background: #1D9E75;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}

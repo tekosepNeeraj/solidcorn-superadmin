@@ -1,0 +1,94 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 350px;
+}
+
+/* Card */
+.card {
+  position: relative;
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: 16px;
+  text-align: center;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  animation: popupScale 0.3s ease-in-out;
+}
+
+/* Icon */
+.icon {
+  font-size: 55px;
+  color: #28a745;
+  margin-bottom: 15px;
+}
+
+/* Heading */
+h2 {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Message */
+.message {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* Sub message */
+.sub-message {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+/* Top close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  color: #999;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* Bottom button */
+.primary-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #28a745;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+/* Animation */
+@keyframes popupScale {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

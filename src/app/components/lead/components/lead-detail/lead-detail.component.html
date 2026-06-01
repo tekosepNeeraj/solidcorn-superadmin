@@ -1,0 +1,247 @@
+<div class="lead-detail-page">
+  <div class="detail-header">
+    <div>
+      <button class="btn-link-back" type="button" (click)="goBack()">
+        <i class="fa fa-arrow-left"></i>
+        Back to Leads
+      </button>
+      <h5>{{ displayName }}</h5>
+      <p>AI automation score, notes, message drafts, logs, and follow-up tasks.</p>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn-soft" type="button" (click)="viewEmailLogs()">
+        <i class="fa fa-envelope"></i>
+        View Message Drafts
+      </button>
+      <button class="btn-soft" type="button" (click)="viewFollowUpTasks()">
+        <i class="fa fa-check-square-o"></i>
+        View Follow-up Tasks
+      </button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="state-card">
+      <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+      Loading AI Smart CRM detail...
+    </div>
+  } @else if (errorMessage) {
+    <div class="state-card error">
+      {{ errorMessage }}
+      <button class="btn-soft ms-2" type="button" (click)="loadLeadDetail()">
+        Retry
+      </button>
+    </div>
+  } @else if (lead) {
+    <section class="insight-card">
+      <div class="insight-title">
+        <span>AI Insight Card</span>
+        <span
+          class="temperature-badge"
+          [ngClass]="lead.lead_temperature || 'cold'"
+        >
+          {{ lead.lead_temperature || "cold" }}
+        </span>
+      </div>
+
+      <div class="insight-grid">
+        <div>
+          <small>AI Score</small>
+          <strong>{{ lead.ai_score ?? 0 }}/100</strong>
+        </div>
+        <div>
+          <small>Current Status</small>
+          <select
+            class="form-select form-select-sm"
+            [ngModel]="currentStatus"
+            (ngModelChange)="updateLeadStatus($event)"
+            [disabled]="savingStatus"
+          >
+            <option value="">-- Select Status --</option>
+            @for (status of statusOptions; track status.id) {
+              <option [value]="status.id">{{ status.name }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <small>Next Follow-up</small>
+          <strong>
+            {{
+              lead.next_follow_up_at
+                ? (lead.next_follow_up_at | date: "dd-MM-yyyy HH:mm")
+                : "-"
+            }}
+          </strong>
+        </div>
+      </div>
+
+      @if (scoreReasons.length) {
+        <div class="score-reasons">
+          @for (reason of scoreReasons; track reason) {
+            <span>{{ reason }}</span>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="detail-card fields-card">
+      <div class="section-heading">
+        <h6>Lead Details</h6>
+        <span>{{ fieldRows.length }} custom fields</span>
+      </div>
+      <div class="field-grid">
+        @for (field of fieldRows; track field.key) {
+          <div class="field-item">
+            <small>{{ field.label }}</small>
+            <strong>{{ field.value || "-" }}</strong>
+          </div>
+        } @empty {
+          <div class="empty-state">No custom field details found.</div>
+        }
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="detail-card">
+        <div class="section-heading">
+          <h6>Call Transcript</h6>
+          <span>Add Call Transcript</span>
+        </div>
+        <textarea
+          class="form-control transcript-box"
+          rows="7"
+          placeholder="Paste or type the latest call transcript..."
+          [(ngModel)]="callTranscript"
+        ></textarea>
+        <div class="card-footer-actions">
+          <button
+            class="btn-primary-action"
+            type="button"
+            (click)="generateAiNotes()"
+            [disabled]="generatingNotes"
+          >
+            @if (generatingNotes) {
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+            }
+            Generate AI Notes
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <div class="section-heading">
+          <h6>AI Notes Timeline</h6>
+          <span>{{ notes.length }} notes</span>
+        </div>
+        <div class="timeline-list">
+          @for (note of notes; track note.id || note.created_at || $index) {
+            <article class="timeline-item">
+              <p>{{ note.note || note.summary || "-" }}</p>
+              <div class="note-meta">
+                <span>Sentiment: {{ note.sentiment || "-" }}</span>
+                <span>Intent: {{ note.intent || "-" }}</span>
+                <span>Confidence: {{ note.confidenceScore || "-" }}</span>
+              </div>
+              <div class="next-action">
+                <strong>Next action:</strong> {{ note.nextAction || note.next_action || "-" }}
+              </div>
+              <div class="next-action">
+                <strong>Suggested status:</strong> {{ note.suggestedStatus || "-" }}
+              </div>
+              <small>{{
+                (note.created_at || note.createdAt) | date: "dd-MM-yyyy HH:mm"
+              }}</small>
+            </article>
+          } @empty {
+            <div class="empty-state">No AI notes yet.</div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="detail-card" id="message-drafts">
+        <div class="section-heading">
+          <h6>Message Drafts</h6>
+          <span>{{ messageDrafts.length }} drafts</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-items-center mb-0">
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Recipient</th>
+                <th>Subject</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (draft of messageDrafts; track draft.id || draft.created_at || $index) {
+                <tr>
+                  <td>{{ draft.channel || "-" }}</td>
+                  <td>{{ draft.recipient || draft.to_email || "-" }}</td>
+                  <td>
+                    <strong>{{ draft.subject || "-" }}</strong>
+                    @if (draft.message) {
+                      <p class="draft-message">{{ draft.message }}</p>
+                    }
+                  </td>
+                  <td><span class="status-pill">{{ draft.status || "-" }}</span></td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="empty-table">No message drafts yet.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="detail-card" id="follow-up-tasks">
+        <div class="section-heading">
+          <h6>Follow-up Tasks</h6>
+          <span>{{ tasks.length }} tasks</span>
+        </div>
+        <div class="task-list">
+          @for (task of tasks; track task.id || task.due_at || $index) {
+            <article class="task-item">
+              <div>
+                <h6>{{ task.title || "-" }}</h6>
+                <p>{{ task.description || "-" }}</p>
+                <small>Due {{ (task.dueAt || task.due_at) | date: "dd-MM-yyyy HH:mm" }}</small>
+              </div>
+              <div class="task-badges">
+                <span class="status-pill">{{ task.priority || "-" }}</span>
+                <span class="status-pill">{{ task.status || "-" }}</span>
+              </div>
+            </article>
+          } @empty {
+            <div class="empty-state">No follow-up tasks yet.</div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-card">
+      <div class="section-heading">
+        <h6>Automation Logs</h6>
+        <span>{{ automationLogs.length }} logs</span>
+      </div>
+      <div class="log-list">
+        @for (log of automationLogs; track log.id || log.createdAt || $index) {
+          <article class="log-item">
+            <div>
+              <strong>{{ log.triggerType || "-" }}</strong>
+              <small>{{ log.createdAt | date: "dd-MM-yyyy HH:mm" }}</small>
+            </div>
+            <span class="status-pill">{{ log.status || "saved" }}</span>
+          </article>
+        } @empty {
+          <div class="empty-state">No automation logs yet.</div>
+        }
+      </div>
+    </section>
+  }
+</div>

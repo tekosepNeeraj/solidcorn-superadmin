@@ -1,0 +1,323 @@
+<!-- ===== Skeleton Loader ===== -->
+<div *ngIf="isLoading" class="dashboard-skeleton">
+  <div class="row g-3">
+    <div class="col-lg-3 col-6" *ngFor="let i of [1,2,3,4]">
+      <div class="card shadow-sm p-3">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-number mt-2"></div>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <div class="skeleton skeleton-title"></div>
+        <div class="mt-3" *ngFor="let i of [1,2,3]">
+          <div class="skeleton skeleton-line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <div class="row">
+          <div class="col-3" *ngFor="let i of [1,2,3,4]">
+            <div class="skeleton skeleton-circle"></div>
+            <div class="skeleton skeleton-small mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-lg-7">
+      <div class="card p-3">
+        <div class="skeleton skeleton-title"></div>
+        <div *ngFor="let i of [1,2,3,4,5]" class="mt-3">
+          <div class="skeleton skeleton-line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card p-3">
+        <div class="skeleton skeleton-mobile"></div>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-lg-6" *ngFor="let i of [1,2]">
+      <div class="card p-3">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-chart mt-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Dashboard Content ===== -->
+<div class="page-content" *ngIf="!isLoading">
+
+  <!-- ===== Section: Stats Cards ===== -->
+  <div class="form-section mb-4">
+    <div class="form-section-header mb-3">
+      <h6 class="section-title">Overview</h6>
+      <hr class="section-divider" />
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-3 col-md-6 col-6">
+        <app-cards
+          [title]="'Users Active'"
+          [iconClass]="'fa fa-users text-dark text-gradient text-lg opacity-10'"
+          [backGroundClass]="'mask bg-success opacity-10 border-radius-lg'"
+          [analytics]="userAnalytics">
+        </app-cards>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <app-cards
+          [title]="'Leads'"
+          [iconClass]="'fa fa-list-alt text-dark text-gradient text-lg opacity-10'"
+          [backGroundClass]="'mask bg-dark opacity-10 border-radius-lg'"
+          [analytics]="leadAnalytics">
+        </app-cards>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <app-cards
+          [title]="'Assets'"
+          [iconClass]="'fa fa-shopping-cart text-dark text-gradient text-lg opacity-10'"
+          [backGroundClass]="'mask bg-dark opacity-10 border-radius-lg'"
+          [analytics]="productAnalytics">
+        </app-cards>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <app-cards
+          [title]="'Reviews'"
+          [iconClass]="'fa fa-star text-dark text-gradient text-lg opacity-10'"
+          [backGroundClass]="'mask bg-success opacity-10 border-radius-lg'"
+          [analytics]="reviewAnalytics">
+        </app-cards>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Section: Reviews + Analytics ===== -->
+  <div class="row g-3 mb-4">
+
+    <!-- Reviews Card -->
+    <div class="col-lg-6 col-12">
+      <div class="form-section h-100">
+        <div class="form-section-header mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <h6 class="section-title">Reviews</h6>
+            <div class="d-flex align-items-center gap-2">
+              <span [innerHTML]="avarageRating | starhtml"></span>
+              <span class="badge bg-light text-dark fw-semibold">
+                {{ avarageRating | number:'1.1-1' }}
+              </span>
+              <span class="text-muted small" *ngIf="reviews?.total > 0">
+                • {{ ratingTotal }} reviews
+              </span>
+            </div>
+          </div>
+          <hr class="section-divider" />
+        </div>
+        <div class="reviews-preview">
+          <div class="reviews-focus">
+            <div class="reviews-score">
+              <span>{{ avarageRating | number:'1.1-1' }}</span>
+              <div>
+                <strong>{{ reviewConfidenceLabel }}</strong>
+                <small>{{ ratingTotal || 0 }} total reviews</small>
+              </div>
+            </div>
+            <div class="reviews-stars" [innerHTML]="avarageRating | starhtml"></div>
+          </div>
+
+          <div class="reviews-distribution">
+            <div class="review-row" *ngFor="let review of reviewDistributionCards" [ngClass]="review.tone">
+              <div class="review-row-head">
+                <div class="review-row-title">
+                  <span class="review-icon"><i [class]="review.icon"></i></span>
+                  <span>{{ review.label }}</span>
+                </div>
+                <strong>{{ review.value | number:'1.0-0' }}%</strong>
+              </div>
+              <div class="review-track">
+                <div
+                  class="review-fill"
+                  [style.width.%]="review.value"
+                  role="progressbar"
+                  [attr.aria-valuenow]="review.value"
+                  aria-valuemin="0"
+                  aria-valuemax="100">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews-foot">
+            <div>
+              <span>Review health</span>
+              <strong>{{ positiveReviews | number:'1.0-0' }}%</strong>
+            </div>
+            <div>
+              <span>Attention needed</span>
+              <strong>{{ negativeReview | number:'1.0-0' }}%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Mini Stats -->
+    <div class="col-lg-6 col-12">
+      <div class="form-section h-100">
+        <div class="form-section-header mb-3">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <h6 class="section-title">Analytics</h6>
+            <div class="analytics-header-actions">
+              <span class="analytics-live-badge" *ngIf="!isDashboardProfileAnalyticsLoading">7d live</span>
+              <span class="analytics-live-badge loading" *ngIf="isDashboardProfileAnalyticsLoading">Updating</span>
+              <a routerLink="/analytics" class="analytics-link">View full analytics</a>
+            </div>
+          </div>
+          <hr class="section-divider" />
+        </div>
+        <div class="analytics-preview">
+          <div class="analytics-focus">
+            <div>
+              <span class="analytics-focus-label">Engagement</span>
+              <strong>{{ dashboardEngagementRate }}%</strong>
+            </div>
+            <div class="analytics-focus-track">
+              <div class="analytics-focus-fill" [style.width.%]="dashboardEngagementRate"></div>
+            </div>
+            <small>Clicks compared with profile impressions</small>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-sm-6 col-12" *ngFor="let metric of dashboardAnalyticsCards">
+              <div class="analytics-mini-card" [ngClass]="metric.tone">
+                <div class="analytics-metric-head">
+                  <div class="analytics-metric-icon">
+                    <i [class]="metric.icon"></i>
+                  </div>
+                  <div>
+                    <span>{{ metric.label }}</span>
+                    <small>{{ metric.helper }}</small>
+                  </div>
+                </div>
+                <div class="analytics-metric-value">{{ metric.value | number }}</div>
+                <div class="analytics-progress-meta">
+                  <span>{{ analyticsProgress(metric.value) }}%</span>
+                  <span>of top metric</span>
+                </div>
+                <div class="analytics-progress-track">
+                  <div
+                    class="analytics-progress-fill"
+                    [style.width.%]="analyticsProgress(metric.value)"
+                    role="progressbar"
+                    [attr.aria-valuenow]="analyticsProgress(metric.value)"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-conversion-strip">
+            <div>
+              <span>Lead conversion</span>
+              <strong>{{ dashboardLeadRate }}%</strong>
+            </div>
+            <div class="analytics-conversion-track">
+              <div class="analytics-conversion-fill" [style.width.%]="dashboardLeadRate"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Section: Recent Leads + Mobile Preview ===== -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-lg-7 col-12">
+      <div class="form-section h-100">
+        <div class="form-section-header mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <h6 class="section-title">Recent Leads / Orders</h6>
+            <div class="dropdown">
+              <a class="cursor-pointer text-secondary" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-ellipsis-v"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 px-2 py-2">
+                <li><a class="dropdown-item border-radius-md" href="javascript:;">Action</a></li>
+                <li><a class="dropdown-item border-radius-md" href="javascript:;">Another action</a></li>
+                <li><a class="dropdown-item border-radius-md" href="javascript:;">Something else</a></li>
+              </ul>
+            </div>
+          </div>
+          <hr class="section-divider" />
+        </div>
+        <div class="table-responsive">
+          <app-recentlist [recentList]="recentAnalytics"></app-recentlist>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5 col-12">
+      <div class="form-section h-100 p-0 overflow-hidden">
+        <app-mobileview [mobdata]="mobilePreviewData" (onShare)="onSharing($event)"></app-mobileview>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Section: Charts ===== -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-lg-6 col-12">
+      <div class="form-section h-100">
+        <div class="form-section-header mb-3">
+          <h6 class="section-title">Product Overview</h6>
+          <hr class="section-divider" />
+        </div>
+        <div class="chart">
+          <app-graph [chartType]="'doughnut'" [records]="productOverviewRecords"></app-graph>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12">
+      <div class="form-section h-100">
+        <div class="form-section-header mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <h6 class="section-title">Sales Overview</h6>
+            <div class="dropdown">
+              <a href="javascript:void(0);" class="text-secondary" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-ellipsis-h"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+                <li>
+                  <a class="dropdown-item py-2" (click)="chartType='line'">
+                    <i class="pi pi-chart-line me-2" style="color:#219EBC;"></i> Line
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" (click)="chartType='bar'">
+                    <i class="pi pi-chart-bar me-2" style="color:green;"></i> Bar
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <hr class="section-divider" />
+        </div>
+        <app-graph [chartType]="chartType" [records]="salesOverviewRecords"></app-graph>
+      </div>
+    </div>
+
+  </div>
+
+</div>

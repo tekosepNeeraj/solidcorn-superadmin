@@ -1,0 +1,72 @@
+    <!-- <div class="container-fluid  px-1"> -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card mb-4">
+            <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+            </div>
+            <div class="card-body px-0 pt-0 pb-2">
+              <div class="table-responsive p-0">
+                @if(loading){
+                  <app-skeleton ></app-skeleton>
+                }
+                <app-loader [onSearch]="onsearch"></app-loader>
+                <table class="table align-items-center mb-0" *ngIf="!loading">
+                  <thead>
+                    <tr>
+                       <th class="text-uppercase text-xxs text-secondary fw-bold">S No.</th>
+                      <th class="text-uppercase text-xxs text-secondary fw-bold">Name</th>
+                        <th class="text-uppercase text-xxs text-secondary fw-bold">Email</th>
+                        <th class="text-uppercase text-xxs text-secondary fw-bold">Role</th>
+                      <th class="text-uppercase text-xxs text-secondary fw-bold">Joined On</th>
+                      <th class="text-uppercase text-xxs text-secondary fw-bold">Last Login </th>
+                      <th class="text-uppercase text-xxs text-secondary fw-bold">Status </th>
+                      <th class="text-center text-uppercase text-xxs text-secondary fw-bold">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for(usr of users$ | async; track usr.id;let i=$index ){
+                    <tr class="table">
+                      <td>{{(currentPage*i)+1}}</td>
+                      <td>
+                        <span class="text-secondary text-xs font-weight-bold">{{usr.name}}</span>
+                      </td>
+                      <td>
+                        <span class="text-secondary text-xs font-weight-bold">{{usr.email}}</span>
+                      </td>
+                        <td *ngIf="usr.role as role">
+                       <span class="text-secondary text-xs font-weight-bold">{{ role.name}}</span>
+                      </td>
+                        <td>
+                        <span class="text-secondary text-xs font-weight-bold">{{usr.createdAt | date:'dd-MM-yyyy HH:mm:ss'}}</span>
+                      </td>
+                        <td>
+                       <span class="text-secondary text-xs font-weight-bold">{{usr.updatedAt | date:'dd-MM-yyyy HH:mm:ss'}}</span>
+                      </td>
+                      <td>
+                        <app-toggle [isActive]="usr.isActive" [featureId]="usr.id" (onChangeStatus)="onChangeStatus($event,usr.id)" ></app-toggle>
+                      </td>
+                      @if(showActionButton){
+                      <td class="align-middle">
+                          <i class="pi pi-pencil" (click)="OnEdit(usr,usr.id)" style="font-size: 1rem ; color:blue"></i>
+                        &nbsp; 
+                         <i class="pi pi-trash" (click)="onDelete($event, usr.id,usr.name)" style="font-size: 1rem;color: red;"></i>
+                      </td>
+                    }
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+                  <div class="card flex justify-center">
+                  <app-pagination
+                    [totalRecords]="totalRecords"
+                    [rowsPerPage]="rowsPerPage"
+                    [currentPage]="currentPage"
+                    (pageChange)="onPageChange($event)">
+                  </app-pagination>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- </div> -->

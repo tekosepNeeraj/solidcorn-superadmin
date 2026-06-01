@@ -1,0 +1,188 @@
+<app-body>
+
+  <div class="lead-form-card">
+
+    <!-- HEADER -->
+    <div class="lead-form-header">
+      <div class="d-flex align-items-center gap-3">
+        <div class="form-header-icon">
+          <i class="fa" [ngClass]="leads ? 'fa-pencil' : 'fa-user-plus'"></i>
+        </div>
+        <div>
+          <div class="form-title">{{ leads ? 'Edit Lead' : 'Create Lead' }}</div>
+          <div class="form-subtitle">{{ leads ? 'Update lead information and status' : 'Fill details to create a new lead' }}</div>
+        </div>
+      </div>
+
+      <div class="status-badge new">
+        <span class="status-dot"></span> {{ leads ? 'Editing' : 'New' }}
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="lead-form-body">
+
+      <div class="section-label">Lead Information</div>
+
+      <form *ngIf="fields?.length" [formGroup]="leadForm">
+        <div class="row">
+
+          @for (field of fields; track field.id) {
+          <div class="col-lg-6 col-12 col-md-12 mb-2">
+
+            <div class="field-group">
+
+              <label class="form-label">
+                {{ field.label }}
+                <span *ngIf="field.isRequired" class="text-danger">*</span>
+              </label>
+
+              <ng-container [ngSwitch]="field.type">
+
+                <input
+                  *ngSwitchCase="'text'"
+                  type="text"
+                  class="form-control"
+                  [formControlName]="field.name"
+                  [class.is-invalid]="isInvalid(field.name)"
+                  appSingleSpace
+                />
+
+                <input
+                  *ngSwitchCase="'email'"
+                  type="email"
+                  class="form-control"
+                  [formControlName]="field.name"
+                  [class.is-invalid]="isInvalid(field.name)"
+                  appNoSpace
+                />
+
+                <input
+                  *ngSwitchCase="'date'"
+                  type="date"
+                  class="form-control"
+                  [formControlName]="field.name"
+                  [class.is-invalid]="isInvalid(field.name)"
+                />
+
+                <input
+                  *ngSwitchCase="'number'"
+                  type="number"
+                  class="form-control"
+                  [formControlName]="field.name"
+                  [attr.min]="field.validation?.min"
+                  [attr.max]="field.validation?.max"
+                  [class.is-invalid]="isInvalid(field.name)"
+                />
+
+                <input
+                  *ngSwitchCase="'phone'"
+                  type="tel"
+                  class="form-control"
+                  [formControlName]="field.name"
+                  [attr.id]="'phone-' + field.name"
+                />
+
+                <select
+                  *ngSwitchCase="'select'"
+                  class="form-select"
+                  [formControlName]="field.name"
+                  [class.is-invalid]="isInvalid(field.name)"
+                >
+                  <option value="">Select {{ field.label }}</option>
+                  <option
+                    *ngFor="let opt of field.options"
+                    [value]="opt.value || opt"
+                  >
+                    {{ opt.label || opt }}
+                  </option>
+                </select>
+
+              </ng-container>
+
+              <app-form-errors
+                [control]="f[field.name]"
+                [label]="field.label"
+                [submitted]="submitted">
+              </app-form-errors>
+
+            </div>
+          </div>
+          }
+
+          <!-- LEAD STATUS -->
+          <div class="col-lg-6 col-md-12 mb-2">
+            <div class="field-group">
+
+              <label class="form-label">
+                Lead Status <span class="text-danger">*</span>
+              </label>
+
+              <select
+                class="form-select"
+                formControlName="lead_status"
+                appStatuscolorlead
+                [statusList]="leadStatus"
+                [class.is-invalid]="isInvalid('lead_status')"
+              >
+                <option value="" selected>Select</option>
+                @for (status of leadStatus; track status.id) {
+                <option [value]="status.id">{{ status.name }}</option>
+                }
+              </select>
+
+              <app-form-errors
+                [control]="f['lead_status']"
+                label="Lead Status"
+                [submitted]="submitted">
+              </app-form-errors>
+
+            </div>
+          </div>
+
+          <!-- ASSETS -->
+          <div class="col-lg-6 col-md-12 mb-2">
+            <div class="field-group">
+
+              <label class="form-label">
+                Assets (Optional)
+              </label>
+
+              <select
+                class="form-select"
+                formControlName="assetId">
+                <option selected value="">select</option>
+                @for (prd of products; track prd.id) {
+                <option [value]="prd.id">{{ prd.name }}</option>
+                }
+              </select>
+
+            </div>
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="lead-form-footer">
+      <app-button
+        btnClass="btn btn-light me-2"
+        btnLabel="Cancel"
+        (btnClick)="handleAction('cancel', $event)"
+      >
+      </app-button>
+
+      <app-button
+        btnClass="btn btn-success lead-save-btn"
+        [btnLabel]="btnName"
+        (btnClick)="handleAction('save', $event)"
+      >
+      </app-button>
+    </div>
+
+  </div>
+
+</app-body>

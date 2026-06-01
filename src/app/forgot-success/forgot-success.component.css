@@ -1,0 +1,68 @@
+/* TEXT */
+.account-text {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.account-text h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.account-text p {
+  font-size: 15px;
+  color: #8b8f97;
+  line-height: 1.5;
+}
+
+/* SUCCESS ICON */
+.success-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 35px 0 40px;
+}
+
+.success-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #e6f8fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-circle i {
+  font-size: 28px;
+  color: #1aa6b7;
+}
+
+/* VIBRATE ANIMATION */
+.vibrate {
+  animation: vibrate 0.4s ease-in-out 3;
+}
+
+@keyframes vibrate {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  display: block;
+  width: 100%;
+  height: 56px;
+  border-radius: 12px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 56px;
+  text-decoration: none;
+}

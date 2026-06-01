@@ -1,0 +1,203 @@
+.upgrade-wrapper {
+  padding: 10px 10px 0;
+}
+
+.upgrade-header h5 {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.upgrade-header p {
+  color: #6b7280;
+}
+
+.timer {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* PLAN CARD */
+.plan-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 26px 22px;
+  cursor: pointer;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* SCROLLABLE FEATURE SECTION */
+.plan-features {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 210px;
+  margin-top: 12px;
+  padding-right: 6px;
+   scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* FEATURE LIST */
+.plan-features ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.plan-features li {
+  margin-bottom: 8px;
+  color: #6b7280;
+}
+
+/* SCROLLBAR */
+.plan-features::-webkit-scrollbar {
+  /* width: 5px; */
+    display: none;
+}
+
+.plan-features::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 10px;
+}
+
+.plan-features::-webkit-scrollbar-thumb {
+  background: #f97316;
+  border-radius: 10px;
+}
+
+/* HOVER EFFECT */
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ACTIVE PLAN */
+.plan-card.active {
+  border: 2px solid #f97316;
+  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.25);
+}
+
+.plan-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-weight: 800;
+  margin-bottom: 2px;
+    white-space: nowrap; 
+}
+
+.per {
+  font-size: 14px;
+  color: #6b7280;
+    white-space: nowrap;
+}
+
+/* POPULAR BADGE */
+.popular-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+  z-index: 2;
+}
+
+/* BUTTON STYLE */
+.btn-primary {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  border: none;
+  box-shadow: 0 10px 20px rgba(249, 115, 22, 0.4);
+}
+
+.btn-primary:hover {
+  opacity: 0.95;
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .upgrade-wrapper {
+    padding: 12px;
+  }
+
+  .upgrade-header h5 {
+    font-size: 18px;
+  }
+
+  .upgrade-plans {
+    row-gap: 16px;
+  }
+
+  .plan-card {
+    padding: 16px;
+  }
+
+  .price {
+    font-size: 24px;
+  }
+
+  .upgrade-wrapper .d-flex {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .upgrade-wrapper .btn {
+    width: 100%;
+  }
+}
+
+.p-dialog .p-dialog-header{
+  padding: 1rem 1rem 0rem 1rem !important;
+}
+.p-dialog .p-dialog-content{
+padding: 0 1rem 0rem 1rem !important;
+}
+/* TABLET */
+@media (max-width: 768px) {
+  .plan-card {
+    padding: 18px;
+  }
+
+  .price {
+    font-size: 26px;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 992px) {
+  .upgrade-wrapper {
+    padding:0 24px;
+  }
+}
+
+/* LARGE SCREEN */
+@media (min-width: 1400px) {
+  .upgrade-wrapper {
+    max-width: 1100px;
+  }
+
+  .price {
+    font-size: 32px;
+  }
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #999;
+  margin-right: 8px;
+  font-size: 14px;
+}
+.fontSize{
+      font-size: small;
+}

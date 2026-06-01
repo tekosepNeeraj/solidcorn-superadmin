@@ -1,0 +1,44 @@
+<div
+  class="drop-zone"
+  [class.dragging]="isDragging"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+  (click)="openPlanPopup()"
+>
+
+  <input
+    #fileInput
+    type="file"
+    multiple
+    hidden
+    (change)="onFileSelect($event)"
+  />
+
+  <!-- Empty State -->
+  <div *ngIf="!files.length" class="placeholder">
+    <i class="pi pi-cloud-upload icon"></i>
+    <h5>Drag & Drop files here</h5>
+    <p>or click to browse</p>
+    <small>JPG, PNG • Max 5MB</small>
+  </div>
+
+  <!-- File Preview -->
+  <div class="file-container" *ngIf="files.length">
+    <div class="file-card" *ngFor="let item of files; let i = index">
+
+      <img *ngIf="item.preview" [src]="item.preview" />
+
+      <div class="file-info">
+        <strong>{{ item.file.name }}</strong>
+        <small>{{ formatSize(item.file.size) }}</small>
+      </div>
+
+      <button class="remove-btn" (click)="removeFile(i)">
+        ✕
+      </button>
+
+    </div>
+  </div>
+
+</div>

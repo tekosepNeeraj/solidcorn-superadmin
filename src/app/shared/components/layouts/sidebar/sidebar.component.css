@@ -1,0 +1,234 @@
+/* ── Sidebar shell ── */
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background: var(--sidebar-bg, #ffffff);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.sidenav-header {
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.sidenav-header .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sidenav-header img.brand-logo {
+  height: 32px;
+  border-radius: 8px;
+}
+
+.sidenav-header .brand-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: 0.3px;
+}
+
+/* ── Nav scroll area ── */
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar .collapse.navbar-collapse {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 8px;
+  scrollbar-width: none;
+}
+.sidebar .collapse.navbar-collapse::-webkit-scrollbar { display: none; }
+
+/* ── Section labels ── */
+.sidebar .nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #9ca3af;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 12px 6px 4px;
+}
+
+/* ── Nav items ── */
+.sidebar .navbar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar .nav-item {
+  margin: 0;
+}
+
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.sidebar .nav-link:hover {
+  background: #f8fafc;
+  color: #111827;
+}
+
+/* ── Active state ── */
+.sidebar .nav-link.active {
+  background: #fff7ed;
+  color: #c2410c !important;
+  font-weight: 500;
+  border: 0.5px solid #fed7aa;
+  box-shadow: none;
+}
+
+.sidebar .nav-link.active .icon.icon-shape {
+  background: #219ebc !important;
+  box-shadow: none;
+  border: none;
+}
+
+.sidebar .nav-link.active .nav-link-text {
+  color: #219ebc;
+}
+
+/* ── Icon wrapper ── */
+.icon.icon-shape {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 8px;
+  background: #f8fafc !important;
+  border: 0.5px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease;
+}
+
+/* ── Dialer / star icon sizing ── */
+.dialer {
+  font-size: 13px;
+  color: #374151;
+}
+
+.nav-link.active .dialer {
+  color: #ffffff !important;
+}
+
+/* ── Submenu ── */
+.sidebar .nav-item.has-submenu > .nav-link {
+  cursor: pointer;
+}
+
+.submenu-list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 4px 6px 6px 46px;
+}
+
+.submenu-list.show {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.submenu-card-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #4b5563;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.submenu-card-link:hover,
+.submenu-card-link.active {
+  background: #f1f5f9;
+  color: #219ebc;
+}
+
+/* ── Upgrade & Business buttons ── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 10px 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 0.5px solid transparent;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.btn:hover { opacity: 0.85; }
+
+.btn-primary {
+  background: #ffe4cc;   /* darker orange shade */
+  color: #c2410c;        /* strong orange text */
+  border-color: #fdba74;
+}
+
+.btn-success {
+  background: #dcfce7;   /* darker green shade */
+  color: #166534;        /* strong green text */
+  border-color: #86efac;
+}
+
+/* ── Footer / Account ── */
+.sidebar-footer {
+  padding: 10px 8px;
+  border-top: 1px solid #f1f5f9;
+  list-style: none;
+}
+
+.sidebar-footer .nav-link {
+  border-radius: 10px;
+  border: 0.5px solid #f1f5f9;
+  padding: 8px 10px;
+}
+
+.sidebar-footer .nav-link:hover {
+  background: #f8fafc;
+  border-color: #e5e7eb;
+}
+
+.sidebar-footer img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #219ebc;
+  object-fit: cover;
+}

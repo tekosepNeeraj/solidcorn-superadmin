@@ -1,0 +1,12 @@
+<div class="d-flex justify-content-between align-items-center px-3">
+  <small class="text-muted">
+    Showing {{ startRecord }} – {{ endRecord }} of {{ totalRecords }} records
+  </small>
+
+  <p-paginator
+    [rows]="rowsPerPage"
+    [totalRecords]="totalRecords"
+    [first]="(currentPage - 1) * rowsPerPage"
+    (onPageChange)="onPageChange($event)">
+  </p-paginator>
+</div>

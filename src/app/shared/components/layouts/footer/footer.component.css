@@ -1,0 +1,51 @@
+
+.container-fluid {
+  position: relative;
+}
+
+.copyright {
+  position: fixed;
+  bottom: 0;
+  left: 278px;
+  width: calc(100% - 250px);
+  background: #f3f3f3;
+  border-top: 1px solid #e5e7eb;
+  padding: 12px 24px;
+  font-size: 14px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .copyright {
+    left: 0;
+    width: 100%;
+    justify-content: left;
+  }
+}
+.copyright a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.copyright .fa-heart {
+  color: #ef4444;
+  margin: 0 4px;
+}
+body {
+  padding-bottom: 60px;
+}
+@media (max-width: 991px) {
+  .copyright {
+    position: static;
+    left: 0;
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  body {
+    padding-bottom: 0; 
+  }
+}

@@ -1,0 +1,44 @@
+<div *ngIf="control && (submitted || control.touched || control.dirty) && control.invalid">
+
+  <small class="text-danger" *ngIf="control.errors?.['required']">
+    {{ label }} is required
+  </small>
+
+  <small class="text-danger" *ngIf="control.errors?.['min']">
+    {{ label }} must be at least {{ control.errors?.['min'].min }}
+  </small>
+
+  <small class="text-danger" *ngIf="control.errors?.['max']">
+    {{ label }} must be less than {{ control.errors?.['max'].max }}
+  </small>
+
+    <small class="text-danger" *ngIf="control.errors?.['pattern']">
+    {{ label }} must contain only numbers
+  </small>
+
+  <small class="text-danger"
+    *ngIf="control.errors?.['minlength'] || control.errors?.['maxlength']">
+    {{ label }} must be exactly 10 digits
+  </small>
+
+  <small class="text-danger" *ngIf="control.errors?.['email']">
+    Please enter a valid {{ label }}
+  </small>
+
+  <small class="text-danger" *ngIf="control.errors?.['minlength']">
+    {{ label }} must have minimum
+    {{ control.errors?.['minlength'].requiredLength }} characters
+  </small>
+
+  <small class="text-danger" *ngIf="control.errors?.['maxlength']">
+    {{ label }} can have maximum
+    {{ control.errors?.['maxlength'].requiredLength }} characters
+  </small>
+
+  <small class="text-danger" *ngIf="control.errors?.['pattern']">
+    Invalid {{ label }}
+  </small>
+
+  
+
+</div>

@@ -1,0 +1,318 @@
+.f-section {
+  background: #fff;
+  border: 0.5px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.f-title {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #888;
+  margin: 0 0 4px;
+}
+
+.f-subtitle {
+  display: block;
+  color: #777;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.f-hr {
+  border: none;
+  border-top: 0.5px solid #ebebeb;
+  margin: 6px 0 1rem;
+}
+
+.f-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.f-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.f-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+.f-input,
+.f-select {
+  height: 36px;
+  border-radius: 8px;
+  border: 0.5px solid #ddd;
+  background: #f9f9f9;
+  color: #111;
+  font-size: 14px;
+  padding: 0 12px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.f-input-sm {
+  height: 32px;
+}
+
+.f-input:focus,
+.f-select:focus {
+  border-color: #aaa;
+  background: #fff;
+}
+
+.field-card {
+  background: #fafafa;
+  border: 0.5px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.field-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 0.5px solid #ebebeb;
+}
+
+.drag-handle {
+  color: #ccc;
+  font-size: 15px;
+  cursor: grab;
+  user-select: none;
+  letter-spacing: -2px;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.field-badge {
+  font-size: 11px;
+  background: #e6f1fb;
+  color: #185fa5;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.field-name-preview {
+  font-size: 13px;
+  font-weight: 500;
+  color: #222;
+}
+
+.btn-remove {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 0.5px solid #fca5a5;
+  background: transparent;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-remove:hover {
+  background: #fff5f5;
+}
+
+.chk-group {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.chk-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+
+.chk-row input {
+  width: 15px;
+  height: 15px;
+  accent-color: #1d9e75;
+}
+
+.opts-section {
+  border-top: 0.5px solid #ebebeb;
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.opts-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.opt-header,
+.opt-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 32px;
+  gap: 8px;
+}
+
+.opt-header {
+  margin-bottom: 4px;
+}
+
+.opt-row {
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.opt-lbl {
+  font-size: 11px;
+  color: #999;
+  padding-left: 2px;
+}
+
+.btn-del-opt {
+  height: 32px;
+  width: 32px;
+  border-radius: 8px;
+  border: 0.5px solid #fca5a5;
+  background: transparent;
+  color: #dc2626;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-add-opt,
+.btn-add-field {
+  border-radius: 8px;
+  border: 0.5px solid #ddd;
+  background: #f5f5f5;
+  color: #444;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-add-opt {
+  height: 28px;
+  padding: 0 12px;
+  margin-top: 4px;
+}
+
+.btn-add-field {
+  height: 30px;
+  padding: 0 14px;
+}
+
+.btn-add-opt:hover,
+.btn-add-field:hover {
+  background: #efefef;
+}
+
+.f-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 1rem;
+  border-top: 0.5px solid #ebebeb;
+  margin-top: 0.5rem;
+}
+
+.btn-cancel,
+.btn-save {
+  min-height: 36px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  border: 0.5px solid #ddd;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.btn-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #1d9e75;
+  color: white;
+  font-weight: 500;
+}
+
+.btn-save:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.state-card,
+.empty-state {
+  padding: 18px;
+  border-radius: 10px;
+  background: #fafafa;
+  border: 0.5px solid #e8e8e8;
+  color: #777;
+  font-size: 13px;
+  text-align: center;
+}
+
+.cdk-drag-preview {
+  background: #fff;
+  border: 0.5px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms ease;
+}
+
+.cdk-drop-list-dragging .field-card:not(.cdk-drag-placeholder) {
+  transition: transform 250ms ease;
+}
+
+@media (max-width: 768px) {
+  .f-section {
+    padding: 1rem;
+  }
+
+  .field-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .opt-header {
+    display: none;
+  }
+
+  .opt-row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-del-opt {
+    width: 100%;
+  }
+}

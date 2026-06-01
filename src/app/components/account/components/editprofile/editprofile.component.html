@@ -1,0 +1,176 @@
+<div class="card-body px-4 py-4">
+  <form [formGroup]="form">
+
+    <!-- ===== Business Identity ===== -->
+ <!-- ===== Business Identity ===== -->
+<div class="f-section">
+  <p class="f-title">Business identity</p>
+  <hr class="f-hr" />
+  <div formGroupName="business">
+    <div class="f-row">
+
+      <div class="f-group">
+        <label class="f-label">Business name</label>
+        <input type="text" class="f-input" placeholder="My Company Pvt Ltd" formControlName="name" />
+        <app-form-errors [control]="form.get('business.name')" label="Business Name" [submitted]="submitted"></app-form-errors>
+      </div>
+
+      <div class="f-group">
+        <label class="f-label">Username</label>
+        <input type="text" class="f-input" placeholder="User name" formControlName="username" />
+        <app-form-errors [control]="form.get('business.username')" label="User Name" [submitted]="submitted"></app-form-errors>
+      </div>
+
+    </div>
+
+    <!-- Tagline on its own full-width row -->
+    <div class="f-group" style="margin-top: 1rem;">
+      <label class="f-label">Tagline / short description</label>
+      <input type="text" class="f-input" formControlName="shortDescription" placeholder="A short tagline about your business" />
+      <app-form-errors [control]="form.get('business.shortDescription')" label="Tagline" [submitted]="submitted"></app-form-errors>
+    </div>
+
+  </div>
+</div>
+
+    <!-- ===== Communication ===== -->
+    <div class="f-section">
+      <p class="f-title">Communication</p>
+      <hr class="f-hr" />
+      <div formGroupName="business">
+        <div class="f-row" formGroupName="contact">
+          <div class="f-group">
+            <label class="f-label">Email address</label>
+            <input type="email" class="f-input" placeholder="business@email.com" formControlName="email" />
+            <app-form-errors [control]="form.get('business.contact.email')" label="Email" [submitted]="submitted"></app-form-errors>
+          </div>
+          <div class="f-group">
+            <label class="f-label">Contact number</label>
+            <input type="tel" class="f-input" placeholder="9876543210" formControlName="phone" />
+            <app-form-errors [control]="form.get('business.contact.phone')" label="Phone" [submitted]="submitted"></app-form-errors>
+          </div>
+          <div class="f-group">
+            <label class="f-label">WhatsApp number</label>
+            <input type="tel" class="f-input" placeholder="9876543210" formControlName="whatsapp" />
+            <app-form-errors [control]="form.get('business.contact.whatsapp')" label="Whatsapp" [submitted]="submitted"></app-form-errors>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Assets ===== -->
+    <div class="f-section">
+      <p class="f-title">Assets</p>
+      <hr class="f-hr" />
+      <div formGroupName="assets">
+        <div formGroupName="asset">
+          <div class="f-group f-full">
+            <label class="f-label">Assets title</label>
+            <input type="text" class="f-input" placeholder="Enter title.." formControlName="assetsTitle" />
+            <app-form-errors [control]="form.get('assets.asset.assetsTitle')" label="Assets Title" [submitted]="submitted"></app-form-errors>
+          </div>
+          <div class="f-group f-full" style="margin-top:.75rem">
+            <label class="f-label">Assets description</label>
+            <input type="text" class="f-input" placeholder="Enter short description.." formControlName="assetsDescription" />
+            <app-form-errors [control]="form.get('assets.asset.assetsDescription')" label="Assets Short Description" [submitted]="submitted"></app-form-errors>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Video ===== -->
+    <div class="f-section">
+      <div class="f-section-top">
+        <p class="f-title">Video</p>
+        <button type="button" class="btn-add-field" (click)="addVideo()">+ Add video</button>
+      </div>
+      <hr class="f-hr" />
+
+      <ng-container formArrayName="videos">
+        <div
+          *ngFor="let video of videos.controls; let i = index"
+          [formGroupName]="i"
+          class="video-row">
+          <div class="f-group" style="margin:0">
+            <label class="f-label">Video URL</label>
+            <input type="text" class="f-input" placeholder="https://youtube.com/..." formControlName="url" />
+            <app-form-errors [control]="getVideoGroup(i).get('url')" label="Video URL" [submitted]="submitted"></app-form-errors>
+          </div>
+          <button type="button" class="btn-remove" (click)="removeVideo(i)">Remove</button>
+        </div>
+      </ng-container>
+
+      <p class="empty-state" *ngIf="videos.controls.length === 0">
+        No videos added yet. Click <strong>+ Add video</strong> to add one.
+      </p>
+    </div>
+
+    <!-- ===== Social Presence ===== -->
+    <div class="f-section">
+      <p class="f-title">Social presence</p>
+      <hr class="f-hr" />
+      <div formGroupName="user">
+        <div class="f-row" formGroupName="socialLinks">
+          <div class="f-group">
+            <label class="f-label">Instagram</label>
+            <input type="text" class="f-input" placeholder="instagram.com/user" formControlName="instagram" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">Twitter</label>
+            <input type="text" class="f-input" placeholder="twitter.com/user" formControlName="twitter" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">LinkedIn</label>
+            <input type="text" class="f-input" placeholder="linkedin.com/in/user" formControlName="linkedin" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">Facebook</label>
+            <input type="text" class="f-input" placeholder="facebook.com/user" formControlName="facebook" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Business Location ===== -->
+    <div class="f-section">
+      <p class="f-title">Business location</p>
+      <hr class="f-hr" />
+      <div formGroupName="business">
+        <div formGroupName="location">
+          <div class="f-row">
+            <div class="f-group f-full">
+              <label class="f-label">Street address</label>
+              <input type="text" class="f-input" placeholder="Building, Street, Area" formControlName="address" />
+              <app-form-errors [control]="form.get('business.location.address')" label="Address" [submitted]="submitted"></app-form-errors>
+            </div>
+            <div class="f-group">
+              <label class="f-label">City</label>
+              <input type="text" class="f-input" placeholder="Mumbai" formControlName="city" />
+            </div>
+            <div class="f-group">
+              <label class="f-label">State</label>
+              <input type="text" class="f-input" placeholder="Maharashtra" formControlName="state" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== About Business ===== -->
+    <div class="f-section">
+      <p class="f-title">About business</p>
+      <hr class="f-hr" />
+      <div formGroupName="business">
+        <p-editor formControlName="longDescription" [style]="{ height: '200px' }" />
+        <app-form-errors [control]="form.get('business.longDescription')" label="Description" [submitted]="submitted"></app-form-errors>
+      </div>
+    </div>
+
+    <!-- ===== Actions ===== -->
+    <div class="f-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button type="button" class="btn-save" (click)="onSave()">Save profile</button>
+    </div>
+
+  </form>
+</div>

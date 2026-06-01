@@ -1,0 +1,128 @@
+<div class="page-content">
+  <form [formGroup]="industryForm" (ngSubmit)="onSubmit()">
+
+    <!-- ===== Industry Details ===== -->
+    <div class="f-section mb-3">
+      <div class="f-section-header">
+        <p class="f-title">Industry details</p>
+        <hr class="f-hr" />
+      </div>
+      <div class="f-row">
+        <div class="f-group">
+          <label class="f-label">Industry name</label>
+          <input class="f-input" type="text" formControlName="name" placeholder="Enter industry name" />
+        </div>
+        <div class="f-group">
+          <label class="f-label">Statuses</label>
+          <input class="f-input" type="text" formControlName="statuses" placeholder="Enter statuses" (keydown)="onKeyDown($event)" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Custom Fields ===== -->
+    <div class="f-section mb-3">
+      <div class="f-section-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <p class="f-title mb-0">Custom fields</p>
+          <button type="button" class="btn-add-field" (click)="addCustomField()">+ Add custom field</button>
+        </div>
+        <hr class="f-hr" />
+      </div>
+
+      <div formArrayName="defaultFields" cdkDropList (cdkDropListDropped)="dropField($event)">
+        <div
+          *ngFor="let field of defaultFields.controls; let pi = index"
+          [formGroupName]="pi"
+          cdkDrag
+          class="field-card mb-3">
+
+          <!-- Field Card Header -->
+          <div class="field-card-header">
+            <div class="d-flex align-items-center gap-2">
+              <span class="drag-handle" cdkDragHandle>&#8942;&#8942;</span>
+              <span class="field-badge">{{ field.get('type')?.value }}</span>
+              <span class="field-name-preview">{{ field.get('label')?.value || 'Untitled field' }}</span>
+            </div>
+            <button type="button" class="btn-remove" (click)="removeCustomField($event, pi, field.value.id, field.value)">
+              Remove
+            </button>
+          </div>
+
+          <!-- Field Row 1: Type, Label, Key -->
+          <div class="f-row mb-3">
+            <div class="f-group">
+              <label class="f-label">Field type</label>
+              <select class="f-select" formControlName="type" (change)="onChange($event, pi)">
+                <option *ngFor="let type of fieldTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Field label</label>
+              <input class="f-input" type="text" formControlName="label" [appAutoslug]="field.get('name')" placeholder="Enter field label" />
+            </div>
+            <div class="f-group">
+              <label class="f-label">Field name (key)</label>
+              <input class="f-input" type="text" formControlName="name" placeholder="e.g. user_email" />
+            </div>
+          </div>
+
+          <!-- Field Row 2: Min, Max -->
+          <div class="f-row mb-3">
+            @if(field.get('min')) {
+              <div class="f-group">
+                <label class="f-label">Min {{ field.get('type')?.value === 'number' ? 'value' : 'length' }}</label>
+                <input class="f-input" type="text" formControlName="min" />
+              </div>
+            }
+            @if(field.get('max')) {
+              <div class="f-group">
+                <label class="f-label">Max {{ field.get('type')?.value === 'number' ? 'value' : 'length' }}</label>
+                <input class="f-input" type="text" formControlName="max" />
+              </div>
+            }
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="chk-group mb-2">
+            <label class="chk-row">
+              <input type="checkbox" formControlName="isRequired" (change)="toggleRequired(pi, $any($event.target).checked, 1)" />
+              Required field
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" formControlName="isForCustomer" (change)="toggleRequired(pi, $any($event.target).checked, 2)" />
+              For customer
+            </label>
+          </div>
+
+          <!-- Dropdown Options -->
+          <div *ngIf="field.get('type')?.value === 'select'" class="opts-section" formArrayName="options">
+            <p class="opts-title">Dropdown options</p>
+            <div class="opt-header" *ngIf="getDropdownOptions(field).controls.length > 0">
+              <span class="opt-lbl">Option label</span>
+              <span class="opt-lbl">Option value (key)</span>
+              <span></span>
+            </div>
+            <div
+              *ngFor="let opt of getDropdownOptions(field).controls; let j = index"
+              [formGroupName]="j"
+              class="opt-row">
+              <input class="f-input f-input-sm" type="text" formControlName="label" [appAutoslug]="opt.get('value')" placeholder="Enter label" />
+              <input class="f-input f-input-sm" type="text" formControlName="value" placeholder="Enter value" />
+              <button type="button" class="btn-del-opt" (click)="removeDropdownOption(field, j)">&times;</button>
+            </div>
+            <button type="button" class="btn-add-opt" (click)="addDropdownOption(field)">+ Add option</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== Actions ===== -->
+    <div class="f-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="btn-save">{{ btnName }}</button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,19 @@
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e6f7fb;
+  color: #176f85;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.empty-table {
+  padding: 22px;
+  color: #9ca3af;
+  font-size: 13px;
+  text-align: center;
+}

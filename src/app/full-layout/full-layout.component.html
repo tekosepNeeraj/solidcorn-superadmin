@@ -1,0 +1,24 @@
+<div
+  class="sidebar-overlay"
+  *ngIf="sidebarOpen"
+  (click)="closeSidebar()">
+</div>
+<aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl fixed-start "
+ id="sidenav-main"
+  [class.open]="sidebarOpen">
+    <app-sidebar></app-sidebar>
+</aside>
+<main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
+  
+    <app-header (menuToggle)="toggleSidebar()"></app-header>
+     <p-toast position="top-right"></p-toast>
+    <!-- End Navbar -->
+    <div class="container-fluid py-2 px-1">
+        <div class="layout-wrapper" [@routeFadeAnimation]="prepareRoute(outlet)">
+            <router-outlet #outlet="outlet"></router-outlet>
+        </div>
+        <footer class="footer pt-3  ">
+            <app-footer></app-footer>
+        </footer>
+    </div>
+</main>

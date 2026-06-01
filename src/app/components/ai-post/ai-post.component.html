@@ -1,0 +1,270 @@
+<section class="post-creator" [ngStyle]="themeStyle">
+
+  <!-- ══════════ LEFT PANEL — CONTROLS ══════════ -->
+  <div class="panel panel--controls">
+    <div class="studio-head">
+      <span>Poster Studio</span>
+      <strong>{{ data?.business?.name || 'Business creative' }}</strong>
+      <small>Compose a polished social poster from your live catalog.</small>
+    </div>
+
+    <!-- Post type -->
+    <div class="field-group">
+      <label class="field-label">Post goal</label>
+      <div class="type-grid">
+        <button
+          *ngFor="let pt of postTypes"
+          type="button"
+          class="type-btn"
+          [class.type-btn--active]="postType === pt.value"
+          (click)="postType = pt.value"
+        >
+          <span class="type-ico">{{ pt.icon }}</span>
+          <span class="type-lbl">{{ pt.label }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Platform -->
+    <div class="field-group">
+      <label class="field-label">Poster size</label>
+      <div class="platform-row">
+        <button
+          *ngFor="let p of platforms"
+          type="button"
+          class="plat-btn"
+          [class.plat-btn--active]="platform === p.value"
+          (click)="platform = p.value"
+        >
+          <span>{{ p.icon }} {{ p.label }}</span>
+          <small>{{ p.width }} x {{ p.height }}</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card pattern -->
+    <div class="field-group">
+      <label class="field-label">Visual pattern</label>
+      <div class="pattern-row">
+        <button
+          *ngFor="let cp of cardPatterns"
+          type="button"
+          class="pattern-pill"
+          [class.pattern-pill--active]="cardPattern === cp.value"
+          (click)="cardPattern = cp.value"
+        >
+          <span>{{ cp.label }}</span>
+          <small>{{ cp.mood }}</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="field-group color-field">
+      <label class="field-label">Post colors</label>
+      <div class="color-presets">
+        <button
+          *ngFor="let preset of colorPresets"
+          type="button"
+          class="color-preset"
+          [class.color-preset--active]="primaryColor === preset.primary && secondaryColor === preset.secondary && accentColor === preset.accent"
+          (click)="selectColorPreset(preset)"
+        >
+          <span class="color-preset__swatches">
+            <i [style.background]="preset.primary"></i>
+            <i [style.background]="preset.secondary"></i>
+            <i [style.background]="preset.accent"></i>
+          </span>
+          <span>{{ preset.label }}</span>
+        </button>
+      </div>
+      <div class="color-inputs">
+        <label>
+          <span>Primary</span>
+          <input type="color" [(ngModel)]="primaryColor" aria-label="Primary color" />
+          <code>{{ primaryColor }}</code>
+        </label>
+        <label>
+          <span>Dark</span>
+          <input type="color" [(ngModel)]="secondaryColor" aria-label="Secondary color" />
+          <code>{{ secondaryColor }}</code>
+        </label>
+        <label>
+          <span>Accent</span>
+          <input type="color" [(ngModel)]="accentColor" aria-label="Accent color" />
+          <code>{{ accentColor }}</code>
+        </label>
+      </div>
+    </div>
+
+    <div class="image-pool" *ngIf="businessImages.length">
+      <div>
+        <span class="image-pool__label">Image pool</span>
+        <strong>{{ businessImages.length }}</strong>
+        <small>business images rotate across generated posts</small>
+      </div>
+      <div class="image-pool__thumbs">
+        <img
+          *ngFor="let image of businessImages.slice(0, 4)"
+          [src]="image.url"
+          [alt]="image.productName"
+        />
+      </div>
+    </div>
+
+    <div class="field-group product-picker" *ngIf="data?.products?.length">
+      <div class="product-picker__head">
+        <label class="field-label mb-0">Specific products</label>
+        <button type="button" class="mini-link" (click)="selectAllProducts()">
+          Best 4
+        </button>
+      </div>
+      <div class="product-list">
+        <button
+          *ngFor="let product of data.products"
+          type="button"
+          class="product-chip"
+          [class.product-chip--active]="selectedProductIds.includes(product.id)"
+          (click)="toggleProduct(product)"
+        >
+          <img [src]="getProductImages(product)[0]" [alt]="product.name" />
+          <span>{{ product.name }}</span>
+          <small>{{ product.price ? fmt(+product.price) : '' }}</small>
+        </button>
+      </div>
+      <span class="picker-note">
+        {{ productSelectionLabel }} · posts use only selected products
+      </span>
+    </div>
+
+    <div class="creative-brief" *ngIf="data?.products?.length">
+      <span>Poster direction</span>
+      <strong>{{ creativeDirection }}</strong>
+      <small>{{ selectedProductNames }}</small>
+    </div>
+
+    <!-- Toggles -->
+    <div class="field-group toggles-group">
+      <div class="toggle-row">
+        <span class="toggle-label">Include emojis</span>
+        <label class="toggle-switch">
+          <input type="checkbox" [(ngModel)]="includeEmojis" />
+          <span class="toggle-thumb"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Include hashtags</span>
+        <label class="toggle-switch">
+          <input type="checkbox" [(ngModel)]="includeHashtags" />
+          <span class="toggle-thumb"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="generate-dock">
+      <button
+        class="gen-btn"
+        type="button"
+        (click)="generatePost()"
+        [disabled]="isLoading || !data?.products?.length"
+      >
+        <span *ngIf="!isLoading" class="gen-btn__inner">
+          <span>✦</span> Generate Poster
+        </span>
+        <span *ngIf="isLoading" class="gen-btn__loading">
+          <span class="spinner"></span> Generating…
+        </span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ══════════ RIGHT PANEL — PREVIEW ══════════ -->
+  <div class="panel panel--preview">
+    <!-- Stage -->
+    <div class="preview-stage">
+
+      <!-- Empty state -->
+      <div *ngIf="!cardHtml && !isLoading" class="empty-state">
+        <div class="empty-state__icon">
+          <div class="empty-pulse"></div>
+          <span>✦</span>
+        </div>
+        <p class="empty-state__title">Your poster preview will appear here</p>
+        <p class="empty-state__sub">Choose a size, style, and generate a poster</p>
+        <div class="empty-state__hints">
+          <span>Spotlight</span>
+          <span>Offer</span>
+          <span>Proof</span>
+          <span>Trust</span>
+        </div>
+      </div>
+
+      <!-- Loading state -->
+      <div *ngIf="isLoading" class="loading-state">
+        <div class="loading-ring">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="25" r="20" fill="none" stroke-width="4"/>
+          </svg>
+        </div>
+        <p class="loading-state__title">Crafting your post…</p>
+        <p class="loading-state__sub">Applying {{ cardPattern }} design</p>
+      </div>
+
+      <!-- Card output -->
+      <div
+        *ngIf="cardHtml && !isLoading"
+        class="card-preview-wrapper"
+        [ngClass]="'preview-' + platformClass"
+      >
+        <div class="card-frame" [style.transform]="'scale(' + previewZoom + ')'">
+          <div class="card-frame__dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div
+            #cardPreview
+            class="platform-canvas"
+            [ngClass]="platformClass"
+            [innerHTML]="cardHtml">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Action bar -->
+    <div *ngIf="cardHtml && !isLoading" class="action-bar">
+      <div class="action-bar__meta">
+        <span class="platform-badge">{{ platform }}</span>
+        <span>{{ platformSizeLabel }} · {{ selectedPlatform.hint }}</span>
+        <div class="preview-tools">
+          <button type="button" aria-label="Zoom out" (click)="zoomPreview(-0.1)">−</button>
+          <button type="button" class="preview-tools__value" (click)="resetPreviewZoom()">
+            {{ previewZoomLabel }}
+          </button>
+          <button type="button" aria-label="Zoom in" (click)="zoomPreview(0.1)">+</button>
+        </div>
+        <small *ngIf="shareMessage" class="share-status">{{ shareMessage }}</small>
+      </div>
+      <div class="action-bar__btns">
+        <button type="button" class="act-btn act-btn--icon" aria-label="Regenerate poster" (click)="generatePost()" [disabled]="isLoading">
+          ↺
+        </button>
+        <button type="button" class="act-btn" (click)="copyText()">
+          {{ copied ? '✓ Copied!' : '📋 Copy Caption' }}
+        </button>
+        <button type="button" class="act-btn act-btn--primary" (click)="sharePost()" [disabled]="isSharing">
+          <span class="spinner spinner--sm spinner--dark" *ngIf="isSharing"></span>
+          <span *ngIf="!isSharing">↗ Share Now</span>
+          <span *ngIf="isSharing">Preparing…</span>
+        </button>
+        <button type="button" class="act-btn" (click)="downloadCard()" [disabled]="isDownloading">
+          <span class="spinner spinner--sm" *ngIf="isDownloading"></span>
+          <span *ngIf="!isDownloading">⬇ Download</span>
+          <span *ngIf="isDownloading">Saving…</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</section>

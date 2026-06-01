@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "title": "New",
+    "colorcode": "#219EBC"
+  },
+  {
+    "id": 2,
+    "title": "Contacted",
+    "colorcode": "#FFA500"
+  },
+  {
+    "id": 3,
+    "title": "Converted",
+    "colorcode": "#28A745"
+  },
+  {
+    "id": 4,
+    "title": "Lost",
+    "colorcode": "#DC3545"
+  }
+]

@@ -1,0 +1,63 @@
+
+        <app-body>
+          <form [formGroup]="roleForm">
+            <div class="mb-3">
+              <label>Role Title</label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="submitted && roleForm.get('title')?.invalid"
+                placeholder="Enter role title"
+                formControlName="title"
+              />
+              <small
+                class="text-danger"
+                *ngIf="submitted && roleForm.get('title')?.invalid"
+              >
+                Role title is required.
+              </small>
+            </div>
+            <table class="table align-items-center mb-0">
+              <thead>
+                <tr>
+                  <th>Features</th>
+                  <th *ngFor="let act of actions">{{ act | titlecase }}</th>
+                </tr>
+              </thead>
+              <tbody formArrayName="permissions">
+                <tr
+                  *ngFor="let feat of featuresArray.controls; let i = index"
+                  [formGroupName]="i"
+                >
+                  <td>{{ feat.get("feature")?.value }}</td>
+                  <ng-container formGroupName="permissions">
+                    <td *ngFor="let act of actions; let idx = index">
+                      <input type="checkbox" [formControlName]="act" />
+                      {{ act }}
+                    </td>
+                  </ng-container>
+                </tr>
+              </tbody>
+            </table>
+            <!-- Actions -->
+            <div class="d-flex justify-content-end mt-3">
+              <button class="btn btn-light me-2" (click)="onCancel()">
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-success"
+                (click)="onSavePermission()"
+                [disabled]="saving"
+              >
+                <span
+                  *ngIf="saving"
+                  class="spinner-border spinner-border-sm me-2"
+                  role="status"
+                ></span>
+                {{ roleId ? "Update Permissions" : "Save Permissions" }}
+              </button>
+            </div>
+          </form>
+        </app-body>

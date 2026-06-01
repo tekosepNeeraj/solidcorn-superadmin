@@ -1,0 +1,25 @@
+<div class="page-content">
+  <div class="card main-profile-card shadow-sm border-0 rounded-4 overflow-hidden">
+
+    <!-- HEADER -->
+    <app-profileheader
+      [isEditMode]="isEditMode"
+      [bannerPreview]="bannerPreview"
+      [avatarPreview]="avatarPreview"
+      [form]="profileForm"
+      [name]="myname"
+      [username]="userName"
+      (edit)="toggleEdit()" 
+      (fileChange)="handleMediaUpload($event)">
+    </app-profileheader>
+    <!-- BODY -->
+    <app-viewprofile *ngIf="!isEditMode" [form]="profileForm"></app-viewprofile>
+
+    <app-editprofile *ngIf="isEditMode" [form]="profileForm" [countries]="countries" (save)="onProfileSave($event)"
+  (cancel)="isEditMode = false">
+    </app-editprofile>
+
+    <!-- LOADER -->
+
+  </div>
+</div>

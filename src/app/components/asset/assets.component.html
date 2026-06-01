@@ -1,0 +1,73 @@
+    <!-- <div class="container-fluid  px-1"> -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card mb-4">
+            <div class="card-header pb-0 d-flex justify-content-between align-items-center"> </div>
+            <div class="card-body px-0 pt-0 pb-2">
+              <div class="table-responsive p-0">
+            @if(loading){
+              <app-skeleton ></app-skeleton>
+            }
+                <app-loader [onSearch]="onsearch"></app-loader>
+                  <app-commonlists *ngIf="!loading">
+                    <tr  table-header>
+                      <th class="text-uppercase text-xxs text-start text-secondary fw-bold">Name</th>
+                      <th class="text-uppercase text-xxs text-secondary fw-bold">Description</th>
+                      <th class="text-center text-uppercase text-xxs text-secondary fw-bold">Status</th>
+                      <th class="text-center text-uppercase text-xxs text-secondary fw-bold">Date</th>
+                     <th class="text-center text-uppercase text-xxs text-secondary fw-bold">Action</th>
+                    </tr>
+               
+                    @for(product of paginatedProduct; track product.id;let i=$index){
+                    <tr table-body class="table">
+                      <td>
+                        <div class="d-flex px-2 py-1">
+                          <div>
+                              <ng-container *ngFor="let img of product.images">
+                                <div class="avatar-group mt-2">
+                                <img
+                                  *ngIf="img.isPrimary"
+                                  [src]=img.imageUrl
+                                  class="avatar avatar-sm me-3"
+                                  alt="product"
+                                />
+                                </div>
+                              </ng-container>
+                          </div>
+                          <div class="d-flex flex-column justify-content-center">
+                            <h6 class="mb-0 text-sm">{{product.name}}</h6>
+                            <p class="text-xs text-secondary mb-0">{{product.brand}}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>  
+                        <p class="text-xs font-weight-bold mb-0" [innerHTML]=" product.description | ellipsis:30:true:'...' "></p>
+                      </td>
+                      <td class="align-middle text-center text-sm">
+                        <app-toggle [isActive]="product.isActive" [featureId]="product.id" (onChangeStatus)="onChangeStatus($event)" ></app-toggle>
+                      </td>
+                      <td class="align-middle text-center">
+                        <span class="text-secondary text-xs font-weight-bold">{{product.createdAt | date:'dd-MM-yyy HH:mm:ss'}}</span>
+                      </td>
+                      <td class="align-middle">
+                          <i class="pi pi-pencil" (click)="onProductEdit(product,product.id)"  style="font-size: 1rem ; color:blue"></i>
+                        &nbsp; 
+                         <i class="pi pi-trash" (click)="onDelete($event,product.id,product.name)" style="font-size: 1rem;color: red;"></i>
+                      </td>
+                    </tr>
+                    }
+                   </app-commonlists>
+                <div class="card flex justify-center">
+                  <app-pagination
+                    [totalRecords]="totalRecords"
+                    [rowsPerPage]="rowsPerPage"
+                    [currentPage]="currentPage"
+                    (pageChange)="onPageChange($event)">
+                  </app-pagination>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- </div> -->

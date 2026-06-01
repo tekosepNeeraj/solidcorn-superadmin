@@ -1,0 +1,100 @@
+<!-- <div class="container-fluid  px-1"> -->
+<div class="row">
+  <div class="col-12">
+    <div class="card mb-4">
+      <div class="card-header pb-0 ms-auto d-flex align-items-center">
+        <button class="btn-modern" (click)="onImport()">
+           <i class="fa fa-download"></i>
+          <span>Import</span>
+        </button>
+        <button class="btn-modern" (click)="onExport()">
+             <i class="fa fa-upload"></i>
+          <span>Export</span>
+        </button>
+      </div>
+      <div class="card-body px-0 pt-0 pb-0">
+        <div class="table-responsive p-0">
+          <div class="table-responsive">
+            @if(loading){
+              <app-skeleton ></app-skeleton>
+            }
+            <app-commonlists *ngIf="!loading">
+              <tr table-header>
+                <th>#</th>
+
+                @for (col of customColumns; track col.key) {
+                  <th class="text-uppercase text-xxs text-secondary fw-bold">
+                    {{ col.label }}
+                  </th>
+                }
+
+                <th class="text-uppercase text-xxs text-secondary fw-bold">Status</th>
+                <th class="text-uppercase text-xxs text-secondary fw-bold">Created</th>
+                <th class="text-uppercase text-xxs text-secondary fw-bold">Action</th>
+              </tr>
+              @for (lead of paginatedLeads; track lead.id; let i = $index) {
+              <tr
+                table-body
+                class="table"
+                [appBlurAfter]="shouldBlur(lead)"
+                [blurLimit]="leadLimit"
+                [total]="paginatedLeads.length"
+                (viewClick)="onViewClick()"
+              >
+                <td>{{ (currentPage - 1) * rowsPerPage + i + 1 }}</td>
+
+                @for (col of customColumns; track col.key) {
+                  <td>
+                    {{ lead.fieldMap[col.key] || "-" }}
+                  </td>
+                }
+
+                <td>
+                  <select
+                    #statusSelect
+                    class="form-select form-select-sm"
+                     appStatuscolorlead
+                    [statusList]="leadStatus"
+                    [(ngModel)]="lead.statusId"
+                    (change)="onStatusChange(statusSelect.value,lead,lead.id)">
+                    <option value="">-- Select Status --</option>
+                    @for (status of leadStatus; track status.id) {
+                      <option [value]="status.id">
+                        {{ status.name }}
+                      </option>
+                    }
+                  </select>
+                </td>
+                <td>
+                  {{ lead.createdAt | date: "dd-MM-yyyy HH:mm:ss" }}
+                </td>
+                <td>
+                  <app-actions
+                    [leadData]="lead"
+                    [leadLength]="totalLead"
+                    (onsendMail)="sendMail($event)"
+                  ></app-actions>
+                </td>
+              </tr>
+              }
+            </app-commonlists>
+            <div class="card flex justify-center">
+              <app-pagination 
+                [totalRecords]="totalRecords"
+                [rowsPerPage]="rowsPerPage"
+                [currentPage]="currentPage"
+                (pageChange)="onPageChange($event)">
+              </app-pagination>
+            </div>
+                <div class="blur-overlay" *ngIf="isTodayLimitExceeded">
+                <button class="btn btn-success px-4"
+                  (click)="onViewClick()">
+                  Click to View
+                </button>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+.table-responsive {
+  /* overflow-x: auto !important; */
+  /* overflow-y: visible !important; */
+  padding-bottom: 70px !important;
+  margin-bottom: -80px !important;
+}
+.card-header {
+  padding: 1.25rem;
+  background-color: transparent;
+  gap: 15px;
+  text-align: right;
+}
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #e0e0e0;
+  background-color: #ffffff;
+}
+
+.btn-modern:hover {
+  background-color: #f8f9fa;
+  border-color: #ccc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.btn-modern i {
+  font-size: 14px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .card-header {
+    padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .btn-modern {
+    padding: 6px 12px;
+    font-size: 13px;
+    gap: 5px;
+  }
+
+  @media (max-width: 480px) {
+    .btn-modern span {
+      display: none;
+    }
+    .btn-modern {
+      padding: 8px 10px;
+    }
+    .btn-modern i {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+}
+
+.blur-overlay {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.blur-overlay button {
+  font-size: 12px;
+  font-weight: 600;
+}
+.form-select{
+  width: 170px;
+  margin-right: 15px;
+}
+
+.table td,
+.table th {
+  padding: 1px 1px !important;
+  font-size: 13px;
+  line-height: 1;
+}

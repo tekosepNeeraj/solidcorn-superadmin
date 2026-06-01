@@ -1,0 +1,47 @@
+.form-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 998;
+}
+
+.sidenav {
+  transition: transform 0.3s ease-in-out;
+  z-index: 999;
+}
+
+@media (max-width: 1199px) {
+  .sidenav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    transform: translateX(-110%);
+  }
+
+  .sidenav.open {
+    transform: translateX(0);
+  }
+}
+
+
+@media (min-width: 1200px) {
+  .sidebar-overlay {
+    display: none;
+  }
+}
+@media (max-width: 576px) {
+  .sidenav {
+    border-radius: 0 10px 10px 0;
+  }
+}
